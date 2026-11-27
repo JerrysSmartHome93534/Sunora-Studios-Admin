@@ -1,10 +1,10 @@
 > ⚠️ PRIVATE — © Jerry Reinitz, All Rights Reserved. Proprietary source; not to be taken or used in any way
 > without written consent. See LICENSE, PRIVACY.md and THIRD_PARTY_NOTICES.md.
 
-# website_admin_module_template — the admin.* console template (v1.1.0)
+# website_admin_module_template — the admin.* console template (v1.2.0)
 
 The code of `_tpl_admin`: the standard admin console (`admin.<domain>`) and public site renderer for our Cloudflare
-websites. This repository is a snapshot of the template's `01_git_repo` at tag `v1.1.0`; the template folder around
+websites. This repository is a snapshot of the template's `01_git_repo` at tag `v1.2.0`; the template folder around
 it (site.config.jsonc, CLAUDE.md, testing and brand folders) and the full history stay on JDEV. Releases:
 `CHANGELOG.md`. New site: `docs/ADAPTING.md`. Taking releases: `docs/UPGRADING.md`. Rules: `standards/`.
 
@@ -14,7 +14,7 @@ npm workspaces monorepo, Node 24, modelled on `website_armando_rivera/`. Every s
 `../site.config.jsonc` through `tools/config-apply.mjs`.
 
 ```
-.github/workflows/        ci.yml (tests on push/PR), deploy.yml: see the note in each file
+.github/workflows/        ci.yml, deploy.yml: files only, nothing runs them until a GitHub repo exists
 apps/
   admin/                  SvelteKit SPA (adapter-static), served as admin Worker assets
     messages/             en.json, es.json (Paraglide JS; compiled into src/lib/paraglide/)
@@ -53,6 +53,12 @@ tools/
 ```
 
 Source map: `standards/*.md` name the Armando / Neighborhood Blocks file each piece comes from.
+
+## Live demo
+The template runs on Cloudflare as a real site: admin https://tpladmin.epsiloneridani.cc (Cloudflare Access login),
+sample site https://tplsite.epsiloneridani.cc, media on tplmedia. Config `config/tpladmin.site.config.jsonc`, ids
+`config/tpladmin.state.json`. Deploy: GitHub → Actions → **deploy** → Run workflow (runs `tools/deploy-ci.sh`:
+tests, build, D1 restore point, migrations, both Workers, health checks, release rows). CI runs on pushes and PRs.
 
 ## Start a new site
 Every site gets its own folder, its own git repo and its own Cloudflare resources (one D1 per project).

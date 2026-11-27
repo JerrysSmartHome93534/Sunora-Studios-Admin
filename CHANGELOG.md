@@ -3,6 +3,22 @@
 Each release is a git tag `vX.Y.Z`. Sites take a release with `git fetch template --tags && git merge vX.Y.Z`
 (`docs/UPGRADING.md`). Every entry ends with **Upgrade notes** for sites.
 
+## 1.2.0 -- 2026-11-27
+- **Live demo on Cloudflare** config: `config/tpladmin.site.config.jsonc` + `config/tpladmin.state.json` (admin
+  tpladmin, sample site tplsite, media tplmedia on epsiloneridani.cc; Workers Free; no cron; no MCP).
+- **Publish goes live without a cron:** due cache purges are sent right after each successful admin write; the cron (when
+  there is one) is the retry.
+- `budget.cron` may be `null`: no cron trigger, and the Jobs screen says scheduled jobs are off.
+- The admin CSP is built from the config being deployed (`SITE_CONFIG`), not always the demo config.
+- `tools/deploy-ci.sh`: one gated deploy (config-apply refusing DEMO, tests, check, build, D1 Time Travel restore point,
+  migrations, both Workers, health checks, release rows), used by the manual GitHub **deploy** workflow and on JDEV.
+- CI is cheaper: superseded runs cancelled, docs-only changes skipped, no fork PRs, 15-minute cap.
+
+**Upgrade notes:** no migrations. `budget.cron` keeps working as before; set it to `null` only if the site has no cron.
+Sites deploying from GitHub add the `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID` variable
+(`docs/UPGRADING.md` "Deploy a site from GitHub"). Sites that changed `apps/admin/package.json` postbuild: take the
+template's line.
+
 ## 1.1.0 -- 2026-11-26
 - **View panel** (palette button in the admin header): each signed-in person picks their own admin look, with a live
   preview beside the controls; nothing changes until Apply. Settings: System / Light / Dark / Schedule (light and dark

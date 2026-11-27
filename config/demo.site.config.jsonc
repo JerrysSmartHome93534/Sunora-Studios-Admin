@@ -1,7 +1,7 @@
 // demo.site.config.jsonc -- valid fixture for tests and local runs (hosts end in .localhost).
 // Same shape as ../../site.config.jsonc; nothing here is a real account or host.
 {
-  "template": { "name": "_tpl_admin", "version": "1.1.0" },
+  "template": { "name": "_tpl_admin", "version": "1.2.0" },
 
   "project": {
     "id": "demo",

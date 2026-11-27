@@ -12,6 +12,7 @@ export interface SessionData {
   actor: string;
   version: string;
   template_version?: string | null;
+  cron?: string | null;
   project_name: string;
   auth_mode: 'access' | 'passkey';
   demo: boolean;

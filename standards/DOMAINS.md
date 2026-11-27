@@ -26,6 +26,11 @@ The model is always multi-site; a single site is a list of one.
 - Preview hosts render a site but tag all writes as test data.
 - `is_launched=false` = noindex, robots disallow, and the launch gate in the deploy script.
 
+## The template's live demo
+`config/tpladmin.site.config.jsonc` (+ `config/tpladmin.state.json`): admin `tpladmin.epsiloneridani.cc`, one sample
+site `tplsite.epsiloneridani.cc`, media `tplmedia.epsiloneridani.cc`. Extra hosts stay one level under the zone so the
+free Universal certificate covers them (`x.tpladmin.epsiloneridani.cc` would not be covered). Workers Free, no cron.
+
 ## Health
 Every Worker answers `GET /health` with `{ok: true, version}`. Version comes from `git describe` at build.
 

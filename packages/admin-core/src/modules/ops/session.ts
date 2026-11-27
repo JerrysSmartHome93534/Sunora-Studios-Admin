@@ -40,6 +40,8 @@ export const session: AdminModule = async (req, env, _ctx, actor) => {
     actor,
     version: e.VERSION,
     template_version: e.TEMPLATE_VERSION ?? null,
+    /** The cron schedule, or null when the project has none (scheduled publish and nightly jobs do not run). */
+    cron: e.CRON_SCHEDULE === undefined ? '*/5 * * * *' : e.CRON_SCHEDULE || null,
     project_name: e.PROJECT_NAME?.trim() || 'Admin',
     auth_mode: e.AUTH_MODE === 'passkey' ? 'passkey' : 'access',
     demo: e.DEMO === '1',

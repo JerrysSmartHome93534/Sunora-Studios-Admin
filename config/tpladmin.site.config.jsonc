@@ -1,0 +1,128 @@
+// tpladmin.site.config.jsonc -- the template's live demo on Cloudflare (real account and hosts).
+// Admin https://tpladmin.epsiloneridani.cc, sample site https://tplsite.epsiloneridani.cc, media tplmedia.
+// Deployed by the GitHub "deploy" workflow (tools/deploy-ci.sh) with config/tpladmin.state.json. Workers Free: no cron.
+{
+  "template": { "name": "_tpl_admin", "version": "1.2.0" },
+
+  "project": {
+    "id": "tpladmin",
+    "name": "Template demo",
+    "timezone": "America/Chicago",
+    "locale": "en-US"
+  },
+
+  "cloudflare": {
+    "account_id": "bd476c2a1d295129f77592e39e135041",
+    "access_team_domain": "wild-unit-a1bb.cloudflareaccess.com",
+    "compatibility_date": "2026-11-01"
+  },
+
+  "domains": {
+    "zone": "epsiloneridani.cc",
+    "admin": "tpladmin.epsiloneridani.cc",
+    "dev_admin": null,
+    "media": "tplmedia.epsiloneridani.cc",
+    "redirects": []
+  },
+
+  "sites": [
+    {
+      "code": "main",
+      "host_primary": "tplsite.epsiloneridani.cc",
+      "hosts_preview": [],
+      "theme": "main",
+      "locales": ["en", "es"],
+      "is_launched": false,
+      "rum_site_tag": "e01d6cdb7b57474e9b1c6a121e9e127a"
+    }
+  ],
+
+  "resources": {
+    "admin_worker": "tpladmin-admin",
+    "site_worker": "tpladmin-site",
+    "d1": "tpladmin",
+    "r2_media": "tpladmin-media",
+    "analytics_engine_dataset": "tpladmin_visits"
+  },
+
+  "auth": {
+    "mode": "access",
+    "allow_emails": ["jreinitz91387@icloud.com"],
+    "service_token_name": "tpladmin-claude",
+    "roles": false
+  },
+
+  "mcp": {
+    "enabled": false,                         // no Claude connector on the demo
+    "server_name": "tpladmin-admin",
+    "path": "/mcp",                           // fixed: the Worker routes only /mcp
+    "daily_edit_cap": 50,
+    "rate_limit_per_minute": 30,
+    "list_max": 50,
+    "write_tools": ["create_draft", "update_draft", "move_board_card"]
+  },
+
+  // The demo's collections (one site: main).
+  "collections": [
+    { "code": "blog", "label": "Blog", "site": "main", "path_prefix": "/blog/", "list_style": "feed",
+      "show_dates": true, "feed": true, "page_size": 10, "fields": ["cover_image"] },
+    { "code": "portfolio", "label": "Portfolio", "site": "main", "path_prefix": "/portfolio/", "list_style": "grid",
+      "show_dates": false, "feed": false, "page_size": 12, "fields": ["cover_image", "client", "role", "year", "external_url"] },
+    { "code": "publications", "label": "Publications", "site": "main", "path_prefix": "/publications/", "list_style": "by_year",
+      "show_dates": false, "feed": false, "page_size": 50, "fields": ["venue", "year", "doi", "external_url"] },
+    { "code": "presentations", "label": "Presentations", "site": "main", "path_prefix": "/presentations/", "list_style": "by_year",
+      "show_dates": true, "feed": false, "page_size": 50, "fields": ["event_name", "event_date", "event_end", "location", "slides_url"] }
+  ],
+
+  "modules": {
+    "overview": true,
+    "health": true,
+    "analytics": true,
+    "visits": true,
+    "inbox": true,
+    "contacts": true,
+    "content": true,
+    "media": true,
+    "board": true,
+    "audit": true,
+    "releases": true,
+    "data_health": true,
+    "mcp_usage": true,
+    "budget": true,
+    "settings": true
+  },
+
+  "publish": {
+    "mode": "live_render",
+    "cache_ttl_seconds": 86400,
+    "purge": "tag"
+  },
+
+  "visits": {
+    "beacon_sample_rate": 0,
+    "notfound_sample_rate": 0.1
+  },
+
+  "content": {
+    "kinds_file": "01_git_repo/packages/core/src/kinds.ts",
+    "board_stages": ["Idea", "Drafting", "Ready for review", "Scheduled", "Posting", "Posted", "Cancelled"]
+  },
+
+  "contacts": {
+    "channels": ["email", "instagram", "tiktok", "linkedin"],
+    "erase_messages": true
+  },
+
+  "email": {
+    "provider": null,
+    "from": null
+  },
+
+  "budget": {
+    "d1_writes_per_day": 50000,
+    "analytics_rows_per_run": 3000,
+    "analytics_rows_per_day": 6000,
+    "warn_at_fraction": 0.7,
+    "cron": null                              // Workers Free, no cron slot: scheduled jobs off
+  }
+}

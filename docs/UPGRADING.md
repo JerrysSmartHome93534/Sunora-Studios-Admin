@@ -44,6 +44,13 @@ The `template` remote points at the template repo's path on JDEV
 (`/srv/shared/01_Projects/03_Websites/_tpl_admin/01_git_repo`). If the template moves (for example to Gitea), point
 each site at it with `git remote set-url template <new url>`.
 
+## Deploy a site from GitHub
+With the repo's Actions secret `CLOUDFLARE_API_TOKEN` (Workers Scripts Edit, D1 Edit, Account Settings Read; zone:
+Workers Routes Edit, DNS Edit, Zone Read) and variable `CLOUDFLARE_ACCOUNT_ID`: Actions → **deploy** → Run workflow,
+with the site's config and state paths. It runs `tools/deploy-ci.sh`, the same gates on JDEV:
+`CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… tools/deploy-ci.sh <config> <state>`. A failed health check stops it;
+roll back with `npx wrangler rollback`. The D1 restore point is printed in the job summary.
+
 ## Release the template (in `_tpl_admin/01_git_repo`)
 1. Finish and verify the change on a branch: `npm test && npm run check && npm run build`, browser suites.
 2. `npm run version:set -- X.Y.Z --config config/demo.site.config.jsonc --demo`; set `template.version` to `X.Y.Z` in both
@@ -52,6 +59,9 @@ each site at it with `git remote set-url template <new url>`.
    files outside the repo that changed). Write a note even when nothing is needed ("No action needed").
 4. Commit, merge to `main`, then tag: `git tag -a vX.Y.Z -m "_tpl_admin X.Y.Z"`. Tags are never moved or deleted.
 5. Sites take it with the steps above, when each site is ready.
+6. GitHub copy (private `JR91387/website_admin_module_template`, snapshot only), on Jerry's word: clone its `main` into a
+   scratch folder, replace the tree with `git archive vX.Y.Z` (keep `LICENSE`, `PRIVACY.md`, `THIRD_PARTY_NOTICES.md` and
+   the README banner), one commit, `/github-approve-push`, normal push (never force).
 
 ### Rules that keep merges easy for every site
 - Migrations: template `0001`–`0999`, sites `1000+` (`docs/ADAPTING.md` §3). Never edit a released migration.

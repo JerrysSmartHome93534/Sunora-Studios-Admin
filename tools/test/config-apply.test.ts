@@ -69,6 +69,10 @@ it('emits every config-derived value the modules read as Worker vars', async () 
     AUTH_MODE: c.auth.mode,
   });
   expect(adminWrangler(c, true).triggers.crons).toEqual([c.budget.cron]);
+  // budget.cron null: no cron trigger (an empty list also removes one the Worker had), and the admin is told.
+  const noCron = { ...c, budget: { ...c.budget, cron: null } };
+  expect(adminWrangler(noCron, true).triggers.crons).toEqual([]);
+  expect(adminWrangler(noCron, true).vars.CRON_SCHEDULE).toBe('');
   // Every var is a string (wrangler vars) and the secrets never appear.
   for (const val of Object.values(v)) expect(typeof val).toBe('string');
   for (const secret of ['CF_API_TOKEN', 'CF_ANALYTICS_TOKEN', 'CF_PURGE_TOKEN', 'TURNSTILE_SECRET', 'SESSION_SECRET']) expect(v).not.toHaveProperty(secret);

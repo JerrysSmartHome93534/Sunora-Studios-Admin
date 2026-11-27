@@ -1,12 +1,21 @@
+# Checks on every push to main and every pull request from this repo. Kept cheap: one job, npm cache, cancelled when a
+# newer push arrives, skipped for docs-only changes, no browser tests (those run on JDEV), 15-minute cap.
 name: ci
 on:
   pull_request:
+    paths-ignore: ['docs/**', 'standards/**', '**/*.md']
   push:
     branches: [main]
+    paths-ignore: ['docs/**', 'standards/**', '**/*.md']
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
+    # Forks' pull requests never spend this repo's minutes.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -15,7 +24,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run check
       - run: npm run build

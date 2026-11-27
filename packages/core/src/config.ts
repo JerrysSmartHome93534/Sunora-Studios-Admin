@@ -198,7 +198,9 @@ function buildSiteConfigSchema(demo: boolean) {
       analytics_rows_per_run: posInt,
       analytics_rows_per_day: posInt,
       warn_at_fraction: fraction,
-      cron,
+      /** null = no cron trigger (e.g. Workers Free with no slot left): scheduled publish and nightly jobs are off;
+       *  cache purges still go out right after each change. */
+      cron: cron.nullable(),
     }),
   })
   .superRefine((c, ctx) => {

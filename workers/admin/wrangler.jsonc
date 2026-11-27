@@ -69,8 +69,9 @@
     }
   ],
   "vars": {
-    "VERSION": "1.1.0",
-    "TEMPLATE_VERSION": "1.1.0",
+    "VERSION": "1.2.0",
+    "TEMPLATE_VERSION": "1.2.0",
+    "CRON_SCHEDULE": "*/5 * * * *",
     "CF_ACCOUNT_ID": "demo-account",
     "ACCESS_TEAM_DOMAIN": "dev-access.localhost",
     "ACCESS_AUD": "REPLACE_AFTER_ACCESS_SETUP",

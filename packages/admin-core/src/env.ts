@@ -21,6 +21,8 @@ export interface AdminEnv {
   VERSION: string;
   /** Template release this site was made from or last merged (site.config.jsonc template.version). */
   TEMPLATE_VERSION?: string;
+  /** budget.cron; empty = no cron trigger (scheduled jobs off). */
+  CRON_SCHEDULE?: string;
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
   ACCESS_AUD_MCP: string;

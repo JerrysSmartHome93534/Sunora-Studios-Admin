@@ -9,7 +9,7 @@ import type { AdminEnv } from './env.ts';
 import { health } from './health.ts';
 import { runChain, type AdminModule } from './modules.ts';
 import { opsModules } from './modules/ops/index.ts';
-import { createContentModules } from './modules/content/index.ts';
+import { createContentModules, processPurgeJobs } from './modules/content/index.ts';
 import type { NotFoundSource } from './modules/content/index.ts';
 import { audienceModules, notFoundSuggestions } from './modules/audience/index.ts';
 import { mcpModule } from './mcp/index.ts';
@@ -35,6 +35,8 @@ export interface HandleOptions {
   nowMs?: number;
   jwks?: JwksCache;
   passkey?: PasskeyDeps;
+  /** false: do not send due purges after a write (tests that count waitUntil calls). Default on. */
+  purgeAfterWrite?: boolean;
 }
 
 const isGated = (p: string): boolean => p === '/api' || p.startsWith('/api/') || p === '/mcp' || p.startsWith('/mcp/');
@@ -57,6 +59,23 @@ export async function handle(req: Request, env: AdminEnv, ctx: ExecutionContext,
   }
 }
 
+const isWrite = (req: Request): boolean => !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
+
+/**
+ * After a successful write, send the purge jobs it queued (and any others now due) in the background, so a publish is
+ * live within seconds even with no cron. The cron (when configured) stays the retry for failures. Cost when nothing
+ * is pending: one indexed SELECT.
+ */
+function sendDuePurges(env: AdminEnv, ctx: ExecutionContext): void {
+  if (typeof ctx?.waitUntil !== 'function') return;
+  ctx.waitUntil(
+    processPurgeJobs(env as Parameters<typeof processPurgeJobs>[0]).then(
+      () => undefined,
+      (e: unknown) => console.error('purge after write failed', e instanceof Error ? e.message : 'unknown'),
+    ),
+  );
+}
+
 async function route(req: Request, env: AdminEnv, ctx: ExecutionContext, chain: readonly AdminModule[], opts: HandleOptions): Promise<Response | null> {
   const { pathname } = new URL(req.url);
   const modules = env.AUTH_MODE === 'passkey' ? [passkeyModule(opts.passkey), ...chain] : chain;
@@ -74,7 +93,9 @@ async function route(req: Request, env: AdminEnv, ctx: ExecutionContext, chain: 
       console.warn('auth: refused', pathname, who.reason);
       return jsonError(401, 'unauthorized');
     }
-    return (await runChain(modules, req, env, ctx, who.identity)) ?? jsonError(404, 'not found');
+    const res = (await runChain(modules, req, env, ctx, who.identity)) ?? jsonError(404, 'not found');
+    if (isWrite(req) && res.status < 400 && opts.purgeAfterWrite !== false) sendDuePurges(env, ctx);
+    return res;
   }
 
   if (pathname.startsWith('/public/')) {

@@ -892,6 +892,7 @@
   "help_title": "About {section}",
   "help_visits": "Devices, browsers, countries and how fast pages load.",
   "inbox_signups": "{count} sign-ups in the same period",
+  "jobs_no_cron": "Scheduled jobs are off for this project (no cron trigger). Scheduled publish times and nightly pulls do not run; cache clearing still happens right after each change.",
   "kpi_as_of": "As of {time}",
   "kpi_budget": "Cloudflare usage",
   "kpi_budget_ok": "Within limits",

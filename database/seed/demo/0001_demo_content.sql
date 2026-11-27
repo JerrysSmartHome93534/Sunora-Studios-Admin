@@ -1,7 +1,7 @@
 -- Demo content for local runs and UI phases. Needs the migrations plus the demo site seed
 -- (database/seed/0000_site_catalog.sql from `npm run config:demo`: sites main (en, es) and talent (en)).
 -- Fixed UUIDs; every INSERT is ON CONFLICT DO NOTHING on its uuid, so the file is safe to re-run.
--- Never applied to a remote database.
+-- Never applied to a remote database, except the template's own live demo (tpladmin, config/tpladmin.site.config.jsonc), which loads it on purpose.
 
 -- Pages and blog entries, main/en
 INSERT INTO content_item (content_item_uuid, site_key, locale_code, translation_uuid, content_kind_code, parent_content_item_key, sort_order, slug, path, title, summary, blocks_json, seo_title, seo_description, status_code, published_at_utc, modified_by)

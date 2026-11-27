@@ -10,6 +10,7 @@
   import { fmtDateTime } from '#lib/charts/format.ts';
   import type { JobRunRow, JobsReport } from '#lib/dashboard-types.ts';
   import { getLocale, m, t } from '#lib/i18n.ts';
+  import { session } from '#lib/stores/session.svelte.ts';
 
   const locale = getLocale();
   let registered = $state<JobsReport['registered']>([]);
@@ -39,6 +40,10 @@
 </script>
 
 <PageHead title={t('sec_jobs')} lede={t('help_jobs')} />
+
+{#if session.data && session.data.cron === null}
+  <p class="mb-4 rounded-card border border-line bg-warn-soft px-4 py-3 text-sm text-strong" role="status" data-testid="no-cron">{m.jobs_no_cron()}</p>
+{/if}
 
 {#if error && !items.length}
   <LoadError detail={error} onretry={() => load()} />

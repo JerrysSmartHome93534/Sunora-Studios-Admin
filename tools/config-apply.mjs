@@ -71,7 +71,8 @@ export function adminWrangler(c, demo = false, state = {}) {
     main: 'src/index.ts',
     ...common(c),
     routes: [{ pattern: c.domains.admin, custom_domain: true }],
-    triggers: { crons: [c.budget.cron] },
+    // An empty list removes any cron the Worker had (budget.cron: null).
+    triggers: { crons: c.budget.cron ? [c.budget.cron] : [] },
     observability: { enabled: true },
     assets: {
       directory: '../../apps/admin/build',
@@ -84,6 +85,7 @@ export function adminWrangler(c, demo = false, state = {}) {
     vars: {
       VERSION: APP_VERSION,
       TEMPLATE_VERSION: c.template.version,
+      CRON_SCHEDULE: c.budget.cron ?? '',
       CF_ACCOUNT_ID: c.cloudflare.account_id,
       ACCESS_TEAM_DOMAIN: c.cloudflare.access_team_domain,
       ACCESS_AUD: state.aud_admin ?? ACCESS_PLACEHOLDER,

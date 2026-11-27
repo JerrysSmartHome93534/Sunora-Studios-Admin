@@ -163,3 +163,25 @@ describe('responses', () => {
     expect(await run(req('/content/pages'))).toBeNull();
   });
 });
+
+describe('purges after a write (no cron needed for publish to go live)', () => {
+  const waits: Promise<unknown>[] = [];
+  const recCtx = { waitUntil: (p: Promise<unknown>) => void waits.push(p), passThroughOnException: () => {} } as unknown as ExecutionContext;
+  const fail: AdminModule = (r) => (new URL(r.url).pathname === '/api/fail' ? Response.json({ ok: false }, { status: 409 }) : null);
+  const go = async (path: string, method: string, opts: { purgeAfterWrite?: boolean } = {}) => {
+    waits.length = 0;
+    const j = fakeJwks([key]);
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await handle(req(path, { method, token: await adminToken() }), accessEnv(), recCtx, [echo, fail], { nowMs: NOW_MS, jwks: j.cache, ...opts });
+    await Promise.all(waits); // the background send never throws into the request
+    spy.mockRestore();
+    return waits.length;
+  };
+
+  it('a successful write schedules one background purge send; reads and failed writes do not', async () => {
+    expect(await go('/api/echo', 'POST')).toBe(1);
+    expect(await go('/api/echo', 'GET')).toBe(0);
+    expect(await go('/api/fail', 'POST')).toBe(0);
+    expect(await go('/api/echo', 'POST', { purgeAfterWrite: false })).toBe(0);
+  });
+});

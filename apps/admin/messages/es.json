@@ -892,6 +892,7 @@
   "help_title": "Acerca de {section}",
   "help_visits": "Dispositivos, navegadores, países y qué tan rápido cargan las páginas.",
   "inbox_signups": "{count} suscripciones en el mismo periodo",
+  "jobs_no_cron": "Las tareas programadas están desactivadas en este proyecto (sin disparador cron). Las publicaciones programadas y las importaciones nocturnas no se ejecutan; la caché se sigue limpiando justo después de cada cambio.",
   "kpi_as_of": "Al {time}",
   "kpi_budget": "Uso de Cloudflare",
   "kpi_budget_ok": "Dentro de los límites",
