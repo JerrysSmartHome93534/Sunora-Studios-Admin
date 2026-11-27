@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`cf-setup.sh --dry-run > prints the whole plan, exit 0, with no token, an unroutable proxy and zero calls to curl/wrangler/npx 1`] = `
+"== cf-setup DRY project=demo account=demo-account (no network calls)
+[01] Zone id for demo.localhost
+[02] D1 database demo-admin (one per project)
+[03] R2 bucket demo-media
+[04] R2 custom domain media.localhost -> demo-media
+[05] Workers demo-admin and demo-site and their custom-domain routes
+[06] Access: one-time-PIN identity provider id (read only; account login methods are never changed)
+[07] Access service token demo-claude (claude + browser tests)
+[08] Access app: admin host admin.localhost (self-hosted, OTP login, allow policy from auth.allow_emails, service auth policy)
+[09] Access app: admin.localhost/mcp with Managed OAuth (dynamic client registration only for https://claude.ai/api/mcp/auth_callback)
+[10] Web Analytics site per public site (tag written back to site.config.jsonc)
+[11] Config only (no API call)
+[12] Zone Cache Purge token (manual: this script never mints tokens)
+[13] State file for config-apply
+[14] Secrets to set (names only; values from 13_secrets/, via wrangler secret bulk, never on a command line)
+== plan complete: 14 steps (dry)
+ GET /zones?name=demo.localhost
+ GET /accounts/demo-account/d1/database?name=demo-admin
+ POST /accounts/demo-account/d1/database {"name":"demo-admin"}
+ GET /accounts/demo-account/r2/buckets/demo-media
+ POST /accounts/demo-account/r2/buckets {"name":"demo-media"}
+ GET /accounts/demo-account/r2/buckets/demo-media/domains/custom
+ POST /accounts/demo-account/r2/buckets/demo-media/domains/custom {"domain":"media.localhost","zoneId":"<zone-id>","enabled":true,"minTLS":"1.2"}
+ GET /accounts/demo-account/workers/domains?hostname=admin.localhost
+ GET /accounts/demo-account/workers/domains?hostname=main.localhost
+ GET /accounts/demo-account/workers/domains?hostname=talent.localhost
+ GET /accounts/demo-account/access/identity_providers
+ GET /accounts/demo-account/access/service_tokens
+ POST /accounts/demo-account/access/service_tokens {"name":"demo-claude","duration":"8760h"}
+ GET /accounts/demo-account/access/apps
+ POST /accounts/demo-account/access/apps {"name":"demo admin","domain":"admin.localhost","type":"self_hosted","session_duration":"24h","allowed_idps":["<otp-idp-id>"],"auto_redirect_to_identity":true,"app_launcher_visible":false}
+ GET /accounts/demo-account/access/apps/<new-id>/policies
+ POST /accounts/demo-account/access/apps/<new-id>/policies {"name":"allow people","decision":"allow","include":[{"email":{"email":"demo@example.com"}}]}
+ POST /accounts/demo-account/access/apps/<new-id>/policies {"name":"claude service token","decision":"non_identity","include":[{"service_token":{"token_id":"<new-id>"}}]}
+ GET /accounts/demo-account/access/apps
+ POST /accounts/demo-account/access/apps {"name":"demo admin mcp","domain":"admin.localhost/mcp","type":"self_hosted","session_duration":"24h","allowed_idps":["<otp-idp-id>"],"auto_redirect_to_identity":true,"app_launcher_visible":false,"oauth_configuration":{"enabled":true,"dynamic_client_registration":{"enabled":true,"allowed_uris":["https://claude.ai/api/mcp/auth_callback"],"allow_any_on_localhost":false,"allow_any_on_loopback":false}}}
+ GET /accounts/demo-account/access/apps/<new-id>/policies
+ POST /accounts/demo-account/access/apps/<new-id>/policies {"name":"allow people","decision":"allow","include":[{"email":{"email":"demo@example.com"}}]}
+ POST /accounts/demo-account/access/apps/<new-id>/policies {"name":"claude service token","decision":"non_identity","include":[{"service_token":{"token_id":"<new-id>"}}]}
+ GET /accounts/demo-account/rum/site_info/list?per_page=100
+ POST /accounts/demo-account/rum/site_info {"host":"main.localhost","auto_install":false}
+ POST /accounts/demo-account/rum/site_info {"host":"talent.localhost","auto_install":false}"
+`;

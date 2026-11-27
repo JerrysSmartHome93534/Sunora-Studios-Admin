@@ -1,0 +1,11 @@
+{
+  "extends": "$app/tsconfig",
+  "compilerOptions": {
+    "strict": true,
+    "checkJs": false,
+    "lib": ["esnext"],
+    "types": ["$app/types", "@cloudflare/workers-types"],
+    "skipLibCheck": true
+  },
+  "include": ["src", "vite.config.ts"]
+}

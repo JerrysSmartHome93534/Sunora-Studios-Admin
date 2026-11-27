@@ -1,0 +1,140 @@
+// demo.site.config.jsonc -- valid fixture for tests and local runs (hosts end in .localhost).
+// Same shape as ../../site.config.jsonc; nothing here is a real account or host.
+{
+  "template": { "name": "_tpl_admin", "version": "1.1.0" },
+
+  "project": {
+    "id": "demo",
+    "name": "Demo",
+    "timezone": "America/Chicago",
+    "locale": "en-US"
+  },
+
+  "cloudflare": {
+    "account_id": "demo-account",
+    "access_team_domain": "dev-access.localhost",
+    "compatibility_date": "2026-11-01"
+  },
+
+  "domains": {
+    "zone": "demo.localhost",
+    "admin": "admin.localhost",
+    "dev_admin": null,
+    "media": "media.localhost",
+    "redirects": []
+  },
+
+  "sites": [
+    {
+      "code": "main",
+      "host_primary": "main.localhost",
+      "hosts_preview": [],
+      "theme": "main",
+      "locales": ["en", "es"],
+      "is_launched": false,
+      "rum_site_tag": null
+    },
+    {
+      "code": "talent",
+      "host_primary": "talent.localhost",
+      "hosts_preview": [],
+      "theme": "talent",
+      "locales": ["en"],
+      "is_launched": false,
+      "rum_site_tag": null
+    }
+  ],
+
+  "resources": {
+    "admin_worker": "demo-admin",
+    "site_worker": "demo-site",
+    "d1": "demo-admin",
+    "r2_media": "demo-media",
+    "analytics_engine_dataset": "demo_visits"
+  },
+
+  "auth": {
+    "mode": "access",
+    "allow_emails": ["demo@example.com"],
+    "service_token_name": "demo-claude",
+    "roles": false
+  },
+
+  "mcp": {
+    "enabled": true,
+    "server_name": "demo-admin",
+    "path": "/mcp",                           // fixed: the Worker routes only /mcp
+    "daily_edit_cap": 50,
+    "rate_limit_per_minute": 30,
+    "list_max": 50,
+    "write_tools": ["create_draft", "update_draft", "move_board_card"]
+  },
+
+  // Demo collections. Codes are unique in the project, so the talent site's blog is talent_blog (still /blog/).
+  "collections": [
+    { "code": "blog", "label": "Blog", "site": "main", "path_prefix": "/blog/", "list_style": "feed",
+      "show_dates": true, "feed": true, "page_size": 10, "fields": ["cover_image"] },
+    { "code": "portfolio", "label": "Portfolio", "site": "main", "path_prefix": "/portfolio/", "list_style": "grid",
+      "show_dates": false, "feed": false, "page_size": 12, "fields": ["cover_image", "client", "role", "year", "external_url"] },
+    { "code": "publications", "label": "Publications", "site": "main", "path_prefix": "/publications/", "list_style": "by_year",
+      "show_dates": false, "feed": false, "page_size": 50, "fields": ["venue", "year", "doi", "external_url"] },
+    { "code": "presentations", "label": "Presentations", "site": "main", "path_prefix": "/presentations/", "list_style": "by_year",
+      "show_dates": true, "feed": false, "page_size": 50, "fields": ["event_name", "event_date", "event_end", "location", "slides_url"] },
+    { "code": "talent_blog", "label": "Blog", "site": "talent", "path_prefix": "/blog/", "list_style": "feed",
+      "show_dates": true, "feed": true, "page_size": 10, "fields": ["cover_image"] },
+    { "code": "projects", "label": "Projects", "site": "talent", "path_prefix": "/projects/", "list_style": "curated",
+      "show_dates": false, "feed": false, "page_size": 24, "fields": ["cover_image", "client", "role", "year", "external_url"] }
+  ],
+
+  "modules": {
+    "overview": true,
+    "health": true,
+    "analytics": true,
+    "visits": true,
+    "inbox": true,
+    "contacts": true,
+    "content": true,
+    "media": true,
+    "board": true,
+    "audit": true,
+    "releases": true,
+    "data_health": true,
+    "mcp_usage": true,
+    "budget": true,
+    "settings": true
+  },
+
+  "publish": {
+    "mode": "live_render",
+    "cache_ttl_seconds": 86400,
+    "purge": "tag"
+  },
+
+  "visits": {
+    "beacon_sample_rate": 0,
+    "notfound_sample_rate": 0.1
+  },
+
+  "content": {
+    "kinds_file": "01_git_repo/packages/core/src/kinds.ts",
+    "board_stages": ["Idea", "Drafting", "Ready for review", "Scheduled", "Posting", "Posted", "Cancelled"]
+  },
+
+  "contacts": {
+    "channels": ["email", "instagram", "tiktok", "linkedin"],
+    "erase_messages": true
+  },
+
+  "email": {
+    "provider": null,
+    "from": null
+  },
+
+  "budget": {
+    "d1_writes_per_day": 50000,
+    "analytics_rows_per_run": 3000,
+    "analytics_rows_per_day": 6000,
+    "warn_at_fraction": 0.7,
+    "cron": "*/5 * * * *"
+  }
+}

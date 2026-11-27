@@ -1,0 +1,20 @@
+{
+  "name": "@tpl/admin-core",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@simplewebauthn/server": "14.1.0",
+    "@tpl/core": "*",
+    "diff": "9.0.0",
+    "zod": "4.6.7"
+  },
+  "scripts": {
+    "check": "tsc -p ."
+  }
+}

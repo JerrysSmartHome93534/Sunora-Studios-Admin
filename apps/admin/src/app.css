@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+@import '@tpl/theme/tokens.css';
+
+/* Brand tokens (@tpl/theme/tokens.css, shared with the public site) -> Tailwind names. `inline` keeps the var() so light/dark/toggle flip live. */
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-fg: var(--text);
+  --color-strong: var(--text-strong);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border);
+  --color-line-soft: var(--border-soft);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-ring: var(--accent-border);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--error-bg);
+  --color-danger-text: var(--error-text);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-body);
+  --radius-card: var(--r-sm);
+  --radius-pill: var(--r-pill);
+}
+
+@layer base {
+  html {
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  /* No body background: the page colour and glow sit on <html> (tokens.css) and show through. */
+  body {
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--text-strong);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-border);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* The "Sample data, not real" zone: stripes + amber edge (tokens --sample-stripe / --sample-edge). */
+.sample-zone {
+  border: 1px dashed var(--sample-edge);
+  border-radius: var(--r-sm);
+  background-image: repeating-linear-gradient(135deg, var(--sample-stripe) 0 10px, transparent 10px 20px);
+}
+
+/* Sheets slide in; reduced-motion users get the near-instant override in @layer base. */
+@keyframes sheet-in-right {
+  from { transform: translateX(100%); }
+}
+@keyframes sheet-in-left {
+  from { transform: translateX(-100%); }
+}
+.sheet-right[data-state='open'] { animation: sheet-in-right 0.2s ease-out; }
+.sheet-left[data-state='open'] { animation: sheet-in-left 0.2s ease-out; }
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

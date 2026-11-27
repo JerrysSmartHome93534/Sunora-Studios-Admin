@@ -1,0 +1,39 @@
+{
+  "name": "@tpl/admin-app",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "check": "npm run i18n && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "postbuild": "node ../../tools/security/csp.mjs admin --build build --config ../../config/demo.site.config.jsonc --demo --write-headers",
+    "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --silent",
+    "sync": "svelte-kit sync"
+  },
+  "dependencies": {
+    "@inlang/paraglide-js": "3.2.2",
+    "@internationalized/date": "3.12.4",
+    "@lucide/svelte": "1.72.0",
+    "@simplewebauthn/browser": "14.0.0",
+    "@tanstack/table-core": "9.3.1",
+    "@tiptap/core": "3.33.1",
+    "@tiptap/extension-image": "3.33.1",
+    "@tiptap/extension-link": "3.33.1",
+    "@tiptap/extensions": "3.33.1",
+    "@tiptap/pm": "3.33.1",
+    "@tiptap/starter-kit": "3.33.1",
+    "@tpl/core": "*",
+    "@tpl/theme": "*",
+    "axe-core": "4.14.0",
+    "bits-ui": "2.21.0",
+    "diff": "9.0.0",
+    "echarts": "6.1.0",
+    "svelte-dnd-action": "0.9.80",
+    "turndown": "7.2.5",
+    "zod": "4.6.7"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  }
+}

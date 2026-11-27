@@ -1,0 +1,12 @@
+node_modules
+.wrangler
+.svelte-kit
+build
+dist
+.output
+test-results
+*.log
+.dev.vars
+.DS_Store
+.dev-access
+wrangler.preview.jsonc

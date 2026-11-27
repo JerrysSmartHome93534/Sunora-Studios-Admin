@@ -1,0 +1,22 @@
+{
+  "name": "@tpl/theme",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "svelte": "./src/index.ts",
+  "exports": {
+    ".": {
+      "svelte": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./*.svelte": "./src/*.svelte",
+    "./site.css": "./src/site.css",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
+  },
+  "dependencies": {
+    "@tpl/core": "*"
+  }
+}
