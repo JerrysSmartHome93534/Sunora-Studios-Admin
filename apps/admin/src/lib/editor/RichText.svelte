@@ -66,7 +66,7 @@
     else editor.chain().focus().extendMarkRange('link').unsetLink().run();
     linkOpen = false;
   }
-  const btn = 'h-8 rounded-card px-2 text-sm text-fg hover:bg-surface-muted aria-pressed:bg-surface-muted aria-pressed:font-semibold disabled:opacity-40';
+  const btn = 'h-8 rounded-card px-2 text-sm text-fg hover:bg-surface-muted aria-pressed:bg-surface-muted aria-pressed:font-semibold disabled:opacity-[var(--disabled-opacity)]';
 </script>
 
 <div class="rounded-card border border-line bg-surface">
@@ -98,6 +98,6 @@
   .rt :global(.rt-area h3) { font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0 0.25rem; }
   .rt :global(.rt-area ul) { list-style: disc; padding-left: 1.5rem; }
   .rt :global(.rt-area ol) { list-style: decimal; padding-left: 1.5rem; }
-  .rt :global(.rt-area blockquote) { border-left: 3px solid var(--color-line, #ccc); padding-left: 0.75rem; }
+  .rt :global(.rt-area blockquote) { border-left: 3px solid var(--border); padding-left: 0.75rem; }
   .rt :global(.rt-area a) { text-decoration: underline; }
 </style>

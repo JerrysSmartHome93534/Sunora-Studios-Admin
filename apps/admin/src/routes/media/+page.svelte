@@ -110,12 +110,13 @@
 {:else if view === 'grid'}
   <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6" data-testid="media-grid">
     {#each items as i (i.media_uuid)}
+      {@const caption = i.kind === 'image' ? altOf(i) || m.au_no_alt() : formatBytes(i.size_bytes)}
       <li>
         <button type="button" class="group flex w-full flex-col overflow-hidden rounded-card border border-line bg-surface text-left hover:border-ring focus-visible:outline-2 focus-visible:outline-ring" onclick={() => (openId = i.media_uuid)} data-testid="media-card" data-media={i.media_uuid} data-name={i.original_filename}>
           <span class="block aspect-square overflow-hidden bg-surface-muted"><MediaThumb item={i} /></span>
           <span class="flex min-w-0 flex-col px-2 py-1.5">
-            <span class="truncate text-sm font-medium text-strong">{i.original_filename}</span>
-            <span class="truncate text-xs text-muted">{i.kind === 'image' ? altOf(i) || m.au_no_alt() : formatBytes(i.size_bytes)}</span>
+            <span class="truncate text-sm font-medium text-strong" title={i.original_filename}>{i.original_filename}</span>
+            <span class="truncate text-xs text-muted" title={caption}>{caption}</span>
           </span>
         </button>
       </li>
@@ -129,7 +130,7 @@
         <tr data-media={i.media_uuid}>
           <td><span class="block size-12 overflow-hidden rounded-card"><MediaThumb item={i} /></span></td>
           <td><button type="button" class="text-left font-medium text-accent underline" onclick={() => (openId = i.media_uuid)} data-testid="media-row-open">{i.original_filename}</button></td>
-          <td class="max-w-xs truncate text-muted">{i.kind === 'image' ? altOf(i) || m.au_no_alt() : '—'}</td>
+          <td class="max-w-xs truncate text-muted" title={i.kind === 'image' ? altOf(i) || m.au_no_alt() : undefined}>{i.kind === 'image' ? altOf(i) || m.au_no_alt() : '—'}</td>
           <td><Badge>{i.kind === 'image' ? m.au_kind_image() : m.au_kind_document()}</Badge></td>
           <td class="text-right tabular-nums">{formatBytes(i.size_bytes)}</td>
           <td class="text-xs text-muted">{when(i.created_at_utc)}</td>

@@ -92,7 +92,7 @@
 
 <section aria-labelledby="kpis">
   <h2 id="kpis" class="mb-3 text-lg font-semibold text-strong">{m.overview_kpis()}</h2>
-  <div class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4" data-testid="kpi-grid">
+  <div class="grid grid-cols-[repeat(auto-fill,minmax(min(14rem,45%),1fr))] gap-4" data-testid="kpi-grid">
     {#if analyticsOn}
       <Kpi label={m.kpi_views()} value={an ? an.totals.views.toLocaleString() : undefined} trend={viewsTrend} trendLabel={m.vs_prev({ days: 30 })} source={anSource} asOf={anAsOf} state={anState.state} pausedAt={anState.pausedAt} />
       <Kpi label={m.kpi_visits()} value={an ? an.totals.visits.toLocaleString() : undefined} trend={visitsTrend} trendLabel={m.vs_prev({ days: 30 })} source={anSource} asOf={anAsOf} state={anState.state} pausedAt={anState.pausedAt} />

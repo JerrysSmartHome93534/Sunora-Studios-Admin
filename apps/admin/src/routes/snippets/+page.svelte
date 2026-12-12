@@ -3,6 +3,7 @@
   import Pencil from '@lucide/svelte/icons/pencil';
   import Plus from '@lucide/svelte/icons/plus';
   import Puzzle from '@lucide/svelte/icons/puzzle';
+  import { page } from '$app/state';
   import Empty from '#lib/components/shell/Empty.svelte';
   import LoadError from '#lib/components/shell/LoadError.svelte';
   import PageHead from '#lib/components/shell/PageHead.svelte';
@@ -14,6 +15,7 @@
   import Select from '#lib/components/ui/Select.svelte';
   import Table from '#lib/components/ui/Table.svelte';
   import { api, ApiError, SessionEndedError } from '#lib/api.ts';
+  import { takeCreateFlag } from '#lib/create-flag.ts';
   import { getLocale, m, t } from '#lib/i18n.ts';
   import { context } from '#lib/stores/context.svelte.ts';
   import { toasts } from '#lib/stores/toast.svelte.ts';
@@ -59,6 +61,9 @@
 
   // --- new snippet
   let newOpen = $state(false);
+  $effect(() => {
+    if (takeCreateFlag(page.url)) newOpen = true;
+  });
   let nName = $state('');
   async function create(): Promise<void> {
     if (!nName.trim()) return;

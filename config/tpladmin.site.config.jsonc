@@ -2,7 +2,7 @@
 // Admin https://tpladmin.epsiloneridani.cc, sample site https://tplsite.epsiloneridani.cc, media tplmedia.
 // Deployed by the GitHub "deploy" workflow (tools/deploy-ci.sh) with config/tpladmin.state.json. Workers Free: no cron.
 {
-  "template": { "name": "_tpl_admin", "version": "1.2.0" },
+  "template": { "name": "_tpl_admin", "version": "1.3.0" },
 
   "project": {
     "id": "tpladmin",
@@ -89,7 +89,10 @@
     "data_health": true,
     "mcp_usage": true,
     "budget": true,
-    "settings": true
+    "settings": true,
+    "helpdesk": true,
+    "crm": true,
+    "booking": true
   },
 
   "publish": {

@@ -1,6 +1,6 @@
 // Admin appearance (the View panel): each signed-in person's own look. The public site never reads this; its brand
 // is packages/theme/src/tokens.css. A choice becomes CSS custom properties set on <html> (or on the preview box),
-// overriding the tokens.css defaults. Every palette x mode x high-contrast pair is proven readable by
+// overriding the tokens.css defaults; the default look sets nothing. Every palette x mode x high-contrast pair is proven readable by
 // tools/test/appearance.test.ts with the same rules as tokens.css (tools/contrast-check.mjs).
 import { z } from 'zod';
 
@@ -25,7 +25,7 @@ export interface Palette {
   dark: ModeColours;
 }
 
-/** Hand-picked palettes, each with its own glow. The first is the default and matches tokens.css. */
+/** Hand-picked palettes, each with its own glow. The first is the default: themeVars sets nothing for it (tokens.css applies); its values only paint the View panel swatch. */
 export const PALETTES = [
   { code: 'violet', light: { accent: '#4B3C9E', onAccent: '#FFFFFF', accentText: '#42348F', glow: [[150, 120, 225], [100, 150, 220], [100, 175, 130]] },
     dark: { accent: '#B4A5F5', onAccent: '#17132B', accentText: '#C3B7F8', glow: [[120, 90, 205], [60, 110, 175], [65, 135, 95]] } },
@@ -50,7 +50,7 @@ const BACKGROUND_FACTOR: Record<Background, number> = { glow: 1, soft: 0.5, plai
 /** High contrast: darker (light) or brighter (dark) text and borders; the accent stays. */
 const HIGH_CONTRAST: Record<Resolved, Record<string, string>> = {
   light: { '--text': '#1F1D2B', '--text-strong': '#000000', '--text-muted': '#2F2D3D', '--chart-text': '#2F2D3D', '--border': '#6E6A85', '--border-soft': 'rgba(0,0,0,.28)' },
-  dark: { '--text': '#E6E4F0', '--text-strong': '#FFFFFF', '--text-muted': '#D0CDE0', '--chart-text': '#D0CDE0', '--border': '#8A86A3', '--border-soft': 'rgba(255,255,255,.28)' },
+  dark: { '--text': '#E6E4F0', '--text-strong': '#FFFFFF', '--text-muted': '#D0CDE0', '--border': '#8A86A3', '--border-soft': 'rgba(255,255,255,.28)' },
 };
 
 export const prefsSchema = z.strictObject({
@@ -98,29 +98,19 @@ export function msUntilNextFlip(p: Pick<Prefs, 'light_hour' | 'dark_hour'>, now:
 
 export const paletteOf = (code: string): Palette => PALETTES.find((p) => p.code === code) ?? PALETTES[0];
 
-const rgba = ([r, g, b]: Rgb, a: number) => `rgba(${r},${g},${b},${Math.round(a * 1000) / 1000})`;
-/** The --bg-glow value for three glow variables (same shapes as tokens.css). */
-export const GLOW_LAYERS =
-  'radial-gradient(60vmax 48vmax at 6% 4%, var(--glow-1), transparent 70%), radial-gradient(52vmax 44vmax at 20% 58%, var(--glow-2), transparent 70%), radial-gradient(62vmax 52vmax at 94% 96%, var(--glow-3), transparent 70%)';
+const rgba = ([r, g, b]: Rgb, a: number) => `rgba(${r},${g},${b},${a})`;
 
-/** CSS custom properties for one person's choice in one mode. Set them on <html> (or a preview box). */
+/** CSS custom properties for one person's choice in one mode. Set them on <html> (or a preview box). The default palette and glow set nothing. */
 export function themeVars(p: Pick<Prefs, 'accent' | 'background' | 'high_contrast'>, mode: Resolved): Record<string, string> {
-  const c = paletteOf(p.accent)[mode];
+  const c = p.accent === PALETTES[0].code ? undefined : paletteOf(p.accent)[mode];
   const f = BACKGROUND_FACTOR[p.background] * (p.high_contrast ? 0.5 : 1);
   const a = GLOW_ALPHA[mode];
   return {
-    '--accent': c.accent,
-    '--on-accent': c.onAccent,
-    '--accent-text': c.accentText,
-    '--accent-border': p.high_contrast ? (mode === 'light' ? '#000000' : '#FFFFFF') : c.accent,
-    '--chart-1': c.accent,
-    '--glow-1': rgba(c.glow[0], a[0] * f),
-    '--glow-2': rgba(c.glow[1], a[1] * f),
-    '--glow-3': rgba(c.glow[2], a[2] * f),
-    '--bg-glow': f === 0 ? 'none' : GLOW_LAYERS,
-    ...(p.high_contrast ? HIGH_CONTRAST[mode] : {}),
+    ...(c && { '--accent': c.accent, '--on-accent': c.onAccent, '--accent-text': c.accentText, '--glow-1': rgba(c.glow[0], a[0]), '--glow-2': rgba(c.glow[1], a[1]), '--glow-3': rgba(c.glow[2], a[2]) }),
+    ...(f === 0 ? { '--bg-glow': 'none' } : f < 1 && { '--glow-strength': `${f * 100}%` }),
+    ...(p.high_contrast && { '--accent-border': mode === 'light' ? '#000000' : '#FFFFFF', ...HIGH_CONTRAST[mode] }),
   };
 }
 
 /** Every custom property themeVars can set (to clear them when going back to the defaults). */
-export const THEME_VAR_NAMES = [...new Set([...Object.keys(themeVars({ accent: 'violet', background: 'glow', high_contrast: true }, 'light'))])];
+export const THEME_VAR_NAMES = [...new Set(PALETTES.flatMap((p) => BACKGROUNDS.flatMap((background) => Object.keys(themeVars({ accent: p.code, background, high_contrast: true }, 'light')))))];

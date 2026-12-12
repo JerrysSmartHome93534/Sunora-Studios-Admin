@@ -40,7 +40,7 @@
 {#if report.error && !r}
   <LoadError detail={report.error} onretry={() => report.load()} />
 {:else}
-  <div class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4" data-testid="kpi-grid">
+  <div class="grid grid-cols-[repeat(auto-fill,minmax(min(14rem,45%),1fr))] gap-4" data-testid="kpi-grid">
     <Kpi label={m.kpi_tables()} value={r?.tables.length} source={src} asOf={r?.generated_at} state={r ? 'ok' : 'loading'} />
     <Kpi label={m.kpi_total_rows()} value={r ? compact(totalRows) : undefined} source={src} asOf={r?.generated_at} state={r ? 'ok' : 'loading'} />
     <Kpi label={m.kpi_job_failures()} value={r?.job_failures_7d.length} tone={r?.job_failures_7d.length ? 'danger' : 'ok'} source={src} asOf={r?.generated_at} state={r ? 'ok' : 'loading'} />

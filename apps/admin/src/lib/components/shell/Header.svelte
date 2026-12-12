@@ -3,7 +3,6 @@
   import CircleHelp from '@lucide/svelte/icons/circle-help';
   import Keyboard from '@lucide/svelte/icons/keyboard';
   import Languages from '@lucide/svelte/icons/languages';
-  import Menu from '@lucide/svelte/icons/menu';
   import Moon from '@lucide/svelte/icons/moon';
   import Sun from '@lucide/svelte/icons/sun';
   import { getLocale, m, setInterfaceLocale, type Locale } from '#lib/i18n.ts';
@@ -29,15 +28,19 @@
 </script>
 
 <header class="sticky top-0 z-[80] flex min-h-14 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line bg-surface/85 px-3 py-2 backdrop-blur-md">
-  <Button variant="ghost" size="icon" class="md:hidden" aria-label={m.app_menu_open()} onclick={() => (ui.mobileNav = true)}><Menu class="size-5" aria-hidden="true" /></Button>
-  <p class="truncate text-base font-bold text-strong" data-testid="project-name">{s?.project_name ?? ''}</p>
+  <p class="truncate text-base font-bold text-strong" data-testid="project-name" title={s?.project_name ?? ''}>{s?.project_name ?? ''}</p>
   {#if s?.demo}<Badge tone="warn">{m.app_demo()}</Badge>{/if}
 
-  {#if sites.length > 1}
-    <Select label={m.site_label()} options={siteOptions} value={context.site} onchange={(v) => context.setSite(v)} />
-  {/if}
-  {#if localeOptions.length > 1}
-    <Select label={m.locale_label()} options={localeOptions} value={context.locale || localeOptions[0]?.value || ''} onchange={(v) => context.setLocale(v)} class="min-w-20" />
+  <!-- Phones: name and icons share the first row; the pickers take the second. -->
+  {#if sites.length > 1 || localeOptions.length > 1}
+    <div class="order-last flex w-full gap-2 md:order-none md:w-auto">
+      {#if sites.length > 1}
+        <Select label={m.site_label()} options={siteOptions} value={context.site} onchange={(v) => context.setSite(v)} class="max-md:flex-1" />
+      {/if}
+      {#if localeOptions.length > 1}
+        <Select label={m.locale_label()} options={localeOptions} value={context.locale || localeOptions[0]?.value || ''} onchange={(v) => context.setLocale(v)} class="min-w-20" />
+      {/if}
+    </div>
   {/if}
 
   <div class="ml-auto flex items-center gap-1">
@@ -49,7 +52,7 @@
       {#snippet trigger(props)}<Button {...props} variant="ghost" size="icon" data-testid="help-open" onclick={() => (ui.help = true)}><CircleHelp class="size-5" aria-hidden="true" /></Button>{/snippet}
     </Tooltip>
     <Tooltip text={m.shortcuts_open()}>
-      {#snippet trigger(props)}<Button {...props} variant="ghost" size="icon" class="hidden sm:inline-flex" data-testid="shortcuts-open" onclick={() => (ui.shortcuts = true)}><Keyboard class="size-5" aria-hidden="true" /></Button>{/snippet}
+      {#snippet trigger(props)}<Button {...props} variant="ghost" size="icon" class="max-sm:hidden" data-testid="shortcuts-open" onclick={() => (ui.shortcuts = true)}><Keyboard class="size-5" aria-hidden="true" /></Button>{/snippet}
     </Tooltip>
     <DropdownMenu items={langItems} label={m.lang_label()}>
       {#snippet trigger(props)}<Button {...props} variant="ghost" size="icon" data-testid="lang-menu"><Languages class="size-5" aria-hidden="true" /></Button>{/snippet}

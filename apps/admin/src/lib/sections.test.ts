@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { SECTIONS, collectionSections, collectionsForSite, groupedSections, moduleEnabled, sectionForKey, sectionForPath, visibleSections } from './sections.ts';
+import { GROUPS, SECTIONS, collectionSections, collectionsForSite, groupedSections, moduleEnabled, sectionForKey, sectionForPath, visibleSections } from './sections.ts';
 
 const msgs = (l: string): Record<string, string> => JSON.parse(readFileSync(new URL(`../../messages/${l}.json`, import.meta.url), 'utf8'));
 
@@ -33,10 +33,35 @@ describe('sections registry', () => {
     expect(moduleEnabled({}, 'inbox')).toBe(true);
   });
 
-  it('drops a group whose sections are all hidden', () => {
-    const g = groupedSections({ inbox: false, contacts: false }).map((x) => x.id);
-    expect(g).not.toContain('audience');
-    expect(g[0]).toBe('overview');
+  it('has the seven areas in rail order, each section in its area, and no tickets section', () => {
+    expect(GROUPS.map((g) => g.id)).toEqual(['home', 'content', 'people', 'insights', 'setup', 'system', 'settings']);
+    const areaOf = Object.fromEntries(SECTIONS.map((x) => [x.id, x.group]));
+    const expected: Record<string, string[]> = {
+      home: ['overview'],
+      content: ['pages', 'board', 'calendar', 'media'],
+      setup: ['snippets', 'menus', 'tags', 'redirects', 'forms'],
+      people: ['messages', 'contacts', 'organizations', 'bookings'],
+      insights: ['analytics', 'visits'],
+      system: ['sites', 'releases', 'data_health', 'mcp_usage', 'budget', 'audit', 'jobs', 'email'],
+      settings: ['site_settings', 'admin_settings'],
+    };
+    for (const [area, ids] of Object.entries(expected)) for (const id of ids) expect([id, areaOf[id]]).toEqual([id, area]);
+    expect(SECTIONS).toHaveLength(Object.values(expected).flat().length);
+    expect(SECTIONS.some((x) => x.id === 'tickets')).toBe(false);
+  });
+
+  it('area labels exist in both languages; messages is labelled Inbox and keeps g i', () => {
+    const en = msgs('en');
+    const es = msgs('es');
+    for (const g of GROUPS) expect([g.labelKey, g.labelKey in en, g.labelKey in es]).toEqual([g.labelKey, true, true]);
+    expect([en.sec_messages, es.sec_messages]).toEqual(['Inbox', 'Bandeja de entrada']);
+    expect(sectionForKey('i', {})?.id).toBe('messages');
+  });
+
+  it('drops an area whose sections are all hidden', () => {
+    const g = groupedSections({ inbox: false, contacts: false, crm: false, booking: false }).map((x) => x.id);
+    expect(g).not.toContain('people');
+    expect(g[0]).toBe('home');
     expect(groupedSections({ settings: false }).map((x) => x.id)).not.toContain('settings');
   });
 

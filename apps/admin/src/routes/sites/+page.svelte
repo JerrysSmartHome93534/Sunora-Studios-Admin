@@ -30,7 +30,7 @@
 {#if report.error && !report.data}
   <LoadError detail={report.error} onretry={() => report.load()} />
 {:else}
-  <div class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4" data-testid="kpi-grid">
+  <div class="grid grid-cols-[repeat(auto-fill,minmax(min(14rem,45%),1fr))] gap-4" data-testid="kpi-grid">
     <Kpi label={m.kpi_sites_healthy()} value={report.data ? `${healthy} / ${rows.length}` : undefined} tone={report.data && healthy < rows.length ? 'danger' : 'ok'} source={m.src_health()} {asOf} state={report.data ? 'ok' : 'loading'} />
     <Kpi label={m.kpi_visits_7d()} value={report.data ? withVisits.reduce((a, s) => a + (s.visits_7d ?? 0), 0).toLocaleString() : undefined} source={m.src_analytics()} {asOf} state={report.data ? 'ok' : 'loading'} />
   </div>

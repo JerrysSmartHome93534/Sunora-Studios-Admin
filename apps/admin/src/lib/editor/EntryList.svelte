@@ -178,7 +178,7 @@
             {/each}
           </ul>
         {:else}
-          <div class="overflow-x-auto rounded-card border border-line">
+          <div class="relative overflow-x-auto rounded-card border border-line">
             <table class="w-full text-sm [&_td]:border-t [&_td]:border-line [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold">
               <caption class="sr-only">{heading(g) || collection.label}</caption>
               <thead><tr><th><span class="sr-only">{m.ed_select()}</span></th><th>{m.ed_f_title()}</th><th>{m.ed_col_date()}</th><th>{m.ed_col_status()}</th></tr></thead>

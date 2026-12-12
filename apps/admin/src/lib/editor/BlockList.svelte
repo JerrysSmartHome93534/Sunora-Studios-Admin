@@ -19,7 +19,7 @@
     blocks = next;
     onchange();
   };
-  const tool = 'inline-flex size-8 items-center justify-center rounded-card text-muted hover:bg-surface-muted hover:text-strong disabled:opacity-30';
+  const tool = 'inline-flex size-8 items-center justify-center rounded-card text-muted hover:bg-surface-muted hover:text-strong disabled:opacity-[var(--disabled-opacity)]';
 </script>
 
 <div class="flex flex-col gap-3" data-testid={nested ? undefined : 'block-list'}>

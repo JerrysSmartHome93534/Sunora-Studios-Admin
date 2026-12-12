@@ -1,102 +1,75 @@
 /* DEFAULT BRAND: the one place a colour, font or size is written, for the admin console and the public site.
-   A site re-themes both by changing values here (same names). Light is the default (also on any element with class theme-light); dark follows the system
-   (prefers-color-scheme) unless the admin sets data-theme="light"|"dark" on <html>; class theme-dark forces dark on one element (View panel preview).
+   A site re-themes both by changing values here (same names). Every colour is written once as light-dark(light, dark);
+   color-scheme picks the side: the system setting by default, the admin's data-theme="light"|"dark" on <html>, or class
+   theme-light / theme-dark on one element (View panel preview).
 
    Look: a soft purple / blue / green glow behind the page (--bg-glow), low enough in contrast that body text reads on
    it as on plain --bg. Cards, inputs and panels sit on solid --surface. `npm run check:contrast` proves the text pairs
    (tools/contrast-check.mjs). Fonts: system stack; a site may add self-hosted @font-face files. */
 
-:root, .theme-light{
+:root{color-scheme:light dark}
+:root[data-theme="light"], .theme-light{color-scheme:light}
+:root[data-theme="dark"], .theme-dark{color-scheme:dark}
+
+:root, .theme-light, .theme-dark{
   /* ── palette ── */
-  --violet:#4B3C9E;--lilac:#C9BCF2;--blue:#3E73B0;--sky:#B4CFEF;--green:#2F7A55;--mint:#BFE0CB;
-  --amber:#8A5A0B;--rose:#B23A55;
+  --violet:light-dark(#4B3C9E,#B4A5F5);--lilac:light-dark(#C9BCF2,#3B2E66);--blue:light-dark(#3E73B0,#86B3E3);
+  --sky:light-dark(#B4CFEF,#1F3A5C);--green:light-dark(#2F7A55,#86CFA3);--mint:light-dark(#BFE0CB,#1E4433);
+  --amber:light-dark(#8A5A0B,#E3B75A);--rose:light-dark(#B23A55,#EE8AA0);
 
   /* ── page and glow ── */
-  --bg:#F7F6FA;
-  --glow-1:rgba(150,120,225,.26);   /* purple, top left */
-  --glow-2:rgba(100,150,220,.22);   /* blue, middle left */
-  --glow-3:rgba(100,175,130,.24);   /* green, bottom right */
+  --bg:light-dark(#F7F6FA,#111118);
+  --glow-1:light-dark(rgba(150,120,225,.26),rgba(120,90,205,.26));   /* purple, top left */
+  --glow-2:light-dark(rgba(100,150,220,.22),rgba(60,110,175,.22));   /* blue, middle left */
+  --glow-3:light-dark(rgba(100,175,130,.24),rgba(65,135,95,.22));    /* green, bottom right */
+  --glow-strength:100%;
   --bg-glow:
-    radial-gradient(60vmax 48vmax at 6% 4%, var(--glow-1), transparent 70%),
-    radial-gradient(52vmax 44vmax at 20% 58%, var(--glow-2), transparent 70%),
-    radial-gradient(62vmax 52vmax at 94% 96%, var(--glow-3), transparent 70%);
+    radial-gradient(60vmax 48vmax at 6% 4%, color-mix(in srgb, var(--glow-1) var(--glow-strength), transparent), transparent 70%),
+    radial-gradient(52vmax 44vmax at 20% 58%, color-mix(in srgb, var(--glow-2) var(--glow-strength), transparent), transparent 70%),
+    radial-gradient(62vmax 52vmax at 94% 96%, color-mix(in srgb, var(--glow-3) var(--glow-strength), transparent), transparent 70%);
 
   /* ── roles ── */
-  --surface:#FFFFFF;                /* cards, inputs, panels */
-  --surface-muted:#F1EFF6;          /* quiet panels, table stripes */
-  --text:#3A3850;                   /* body copy */
-  --text-strong:#15131F;            /* headings, labels, values */
-  --text-muted:#4A4760;             /* hints, meta */
-  --border:#E0DDE9;
-  --border-soft:rgba(21,19,31,.08);
-  --accent:#4B3C9E;                 /* primary buttons, selected items */
-  --on-accent:#FFFFFF;
-  --accent-text:#42348F;            /* accent used as text, links */
-  --accent-border:#4B3C9E;          /* focus rings */
-  --danger:#B4322A;
-  --error-bg:#FBE3E0;--error-text:#7A1E18;
-  --ok:#2F7A55;--ok-soft:#DDF0E4;
-  --warn:#8A5A0B;--warn-soft:#F6E8C8;
-  --banner-bg:#F6E8C8;--on-banner:#4A3205;
+  --surface:light-dark(#FFFFFF,#1B1A25);                    /* cards, inputs, panels */
+  --surface-muted:light-dark(#F1EFF6,#23222F);              /* quiet panels, table stripes */
+  --text:light-dark(#3A3850,#CBC9D8);                       /* body copy */
+  --text-strong:light-dark(#15131F,#F4F3F9);                /* headings, labels, values */
+  --text-muted:light-dark(#4A4760,#B5B2C6);                 /* hints, meta */
+  --border:light-dark(#E0DDE9,#34324A);
+  --border-soft:light-dark(rgba(21,19,31,.08),rgba(244,243,249,.08));
+  --accent:light-dark(#4B3C9E,#B4A5F5);                     /* primary buttons, selected items */
+  --on-accent:light-dark(#FFFFFF,#17132B);
+  --accent-text:light-dark(#42348F,#C3B7F8);                /* accent used as text, links */
+  --accent-border:var(--accent);                            /* focus rings */
+  --danger:light-dark(#B4322A,#F07A6E);
+  --on-danger:light-dark(#FFFFFF,#17132B);
+  --error-bg:light-dark(#FBE3E0,#3A1E1C);--error-text:light-dark(#7A1E18,#F8B8B0);
+  --ok:light-dark(#2A6E4C,#86CFA3);--ok-soft:light-dark(#DDF0E4,#1C3326);
+  --warn:light-dark(#8A5A0B,#E3B75A);--warn-soft:light-dark(#F6E8C8,#3A3020);
+  --banner-bg:light-dark(#F6E8C8,#3A3020);--on-banner:light-dark(#4A3205,#F6E8C8);
+  --overlay:rgba(0,0,0,.5);                                 /* scrim behind modals and the crop editor */
+  --disabled-opacity:.7;                                    /* disabled text keeps 3:1 (check:contrast) */
 
   /* ── charts: six categorical hues in fixed order, grid and labels ── */
-  --chart-1:#4B3C9E;--chart-2:#3E73B0;--chart-3:#2F7A55;--chart-4:#8C6BD1;--chart-5:#C27C2C;--chart-6:#B23A55;
-  --chart-grid:rgba(21,19,31,.08);--chart-text:#4A4760;
-  --sample-stripe:rgba(194,124,44,.12);--sample-edge:#C27C2C;
-  --shadow-lift:0 10px 28px rgba(21,19,31,.10);
+  --chart-1:var(--accent);--chart-2:light-dark(#3E73B0,#86B3E3);--chart-3:light-dark(#2F7A55,#86CFA3);
+  --chart-4:light-dark(#8C6BD1,#D9CCFF);--chart-5:light-dark(#C27C2C,#E3B75A);--chart-6:light-dark(#B23A55,#EE8AA0);
+  --chart-grid:light-dark(rgba(21,19,31,.08),rgba(244,243,249,.10));--chart-text:var(--text-muted);
+  --sample-stripe:light-dark(rgba(194,124,44,.12),rgba(227,183,90,.10));--sample-edge:light-dark(#C27C2C,#A8853F);
+  --shadow-color:light-dark(rgba(21,19,31,.10),rgba(0,0,0,.45));
+  --shadow-lift:0 10px 28px var(--shadow-color);
 
   /* ── type ── */
   --font-display:system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-root:15px;
+  --fs-xs:max(12px,.8125rem);--fs-sm:.875rem;--fs-base:1rem;--fs-lg:1.125rem;--fs-xl:1.25rem;
+  --fs-chart:var(--fs-xs);
   --fs-page-title:clamp(26px,5vw,34px);
   --fs-stat:clamp(30px,5vw,42px);
 
   /* ── shape, motion, widths ── */
   --r-lg:18px;--r-sm:12px;--r-pill:999px;
   --dur-fast:.15s;--dur-base:.18s;
-  --w-side:248px;--w-side-collapsed:68px;--w-admin:1180px;--w-read:46rem;
-
-  color-scheme:light;
-}
-
-/* ── dark: same names. Kept in one block and applied twice (system dark, or the admin toggle) ── */
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --violet:#B4A5F5;--lilac:#3B2E66;--blue:#86B3E3;--sky:#1F3A5C;--green:#86CFA3;--mint:#1E4433;
-    --amber:#E3B75A;--rose:#EE8AA0;
-    --bg:#111118;
-    --glow-1:rgba(120,90,205,.26);--glow-2:rgba(60,110,175,.22);--glow-3:rgba(65,135,95,.22);
-    --surface:#1B1A25;--surface-muted:#23222F;
-    --text:#CBC9D8;--text-strong:#F4F3F9;--text-muted:#B5B2C6;
-    --border:#34324A;--border-soft:rgba(244,243,249,.08);
-    --accent:#B4A5F5;--on-accent:#17132B;--accent-text:#C3B7F8;--accent-border:#B4A5F5;
-    --danger:#F07A6E;--error-bg:#3A1E1C;--error-text:#F8B8B0;
-    --ok:#86CFA3;--ok-soft:#1C3326;--warn:#E3B75A;--warn-soft:#3A3020;
-    --banner-bg:#3A3020;--on-banner:#F6E8C8;
-    --chart-1:#B4A5F5;--chart-2:#86B3E3;--chart-3:#86CFA3;--chart-4:#D9CCFF;--chart-5:#E3B75A;--chart-6:#EE8AA0;
-    --chart-grid:rgba(244,243,249,.10);--chart-text:#B5B2C6;
-    --sample-stripe:rgba(227,183,90,.10);--sample-edge:#A8853F;
-    --shadow-lift:0 10px 28px rgba(0,0,0,.45);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"], .theme-dark{
-  --violet:#B4A5F5;--lilac:#3B2E66;--blue:#86B3E3;--sky:#1F3A5C;--green:#86CFA3;--mint:#1E4433;
-  --amber:#E3B75A;--rose:#EE8AA0;
-  --bg:#111118;
-  --glow-1:rgba(120,90,205,.26);--glow-2:rgba(60,110,175,.22);--glow-3:rgba(65,135,95,.22);
-  --surface:#1B1A25;--surface-muted:#23222F;
-  --text:#CBC9D8;--text-strong:#F4F3F9;--text-muted:#B5B2C6;
-  --border:#34324A;--border-soft:rgba(244,243,249,.08);
-  --accent:#B4A5F5;--on-accent:#17132B;--accent-text:#C3B7F8;--accent-border:#B4A5F5;
-  --danger:#F07A6E;--error-bg:#3A1E1C;--error-text:#F8B8B0;
-  --ok:#86CFA3;--ok-soft:#1C3326;--warn:#E3B75A;--warn-soft:#3A3020;
-  --banner-bg:#3A3020;--on-banner:#F6E8C8;
-  --chart-1:#B4A5F5;--chart-2:#86B3E3;--chart-3:#86CFA3;--chart-4:#D9CCFF;--chart-5:#E3B75A;--chart-6:#EE8AA0;
-  --chart-grid:rgba(244,243,249,.10);--chart-text:#B5B2C6;
-  --sample-stripe:rgba(227,183,90,.10);--sample-edge:#A8853F;
-  --shadow-lift:0 10px 28px rgba(0,0,0,.45);
-  color-scheme:dark;
+  --w-rail:72px;--w-panel:240px;--w-admin:1180px;--w-read:46rem;   /* admin rail + area panel */
 }
 
 /* The page: plain colour first (shown if gradients are off), glow fixed behind the content. */

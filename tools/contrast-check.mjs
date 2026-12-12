@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Proves the brand tokens are readable: every text/background pair in packages/theme/src/tokens.css, light and dark,
-// meets WCAG AA (4.5:1). Text that sits on the page is checked against plain --bg AND the glow's strongest point
+// meets WCAG AA (4.5:1; disabled text 3:1). Text that sits on the page is checked against plain --bg AND the glow's strongest point
 // (all three --glow-N layers composited at full strength over --bg, which is darker/brighter than any real spot),
 // and against the admin's translucent header/sidebar over that point ('glass').
 //   node tools/contrast-check.mjs [path/to/tokens.css]      exit 1 on any failure
@@ -8,18 +8,36 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const MIN = 4.5;
+const MIN_DISABLED = 3;
 
-/** Variables in the :root block (light) and the :root[data-theme="dark"] block (dark). */
+/** Split on `sep` outside parentheses. */
+function splitTop(text, sep) {
+  const out = [];
+  let depth = 0;
+  let from = 0;
+  [...text].forEach((c, i) => {
+    if (c === '(') depth++;
+    else if (c === ')') depth--;
+    else if (c === sep && !depth) {
+      out.push(text.slice(from, i));
+      from = i + 1;
+    }
+  });
+  return [...out, text.slice(from)];
+}
+
+/** Custom properties of the token block, as two maps: the light and the dark side of each light-dark(light, dark). */
 export function parseTokens(css) {
-  const block = (re) => {
-    const m = css.match(re);
-    if (!m) throw new Error(`block not found: ${re}`);
-    const vars = {};
-    for (const [, k, v] of m[1].matchAll(/--([a-z0-9-]+)\s*:\s*([^;]+);/g)) vars[k] = v.trim();
-    return vars;
-  };
-  const light = block(/^:root(?:, \.theme-light)?\s*\{([\s\S]*?)\n\}/m);
-  const dark = { ...light, ...block(/:root\[data-theme="dark"\](?:, \.theme-dark)?\s*\{([\s\S]*?)\n\}/) };
+  const m = css.match(/^:root, \.theme-light, \.theme-dark\s*\{([\s\S]*?)\n\}/m);
+  if (!m) throw new Error('token block not found');
+  const light = {};
+  const dark = {};
+  for (const decl of splitTop(m[1].replace(/\/\*[\s\S]*?\*\//g, ''), ';')) {
+    const [, name, value] = decl.trim().match(/^--([a-z0-9-]+)\s*:\s*([\s\S]+)$/) ?? [];
+    if (!name) continue;
+    const ld = value.trim().match(/^light-dark\(([\s\S]*)\)$/);
+    [light[name], dark[name]] = ld ? splitTop(ld[1], ',').map((x) => x.trim()) : [value.trim(), value.trim()];
+  }
   return { light, dark };
 }
 
@@ -44,12 +62,18 @@ export const ratio = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-/** Pairs to prove: [text token, background token]. 'glow' = the page at the glow's strongest point. */
+/** Pairs to prove: [text token, background token]. 'glow' = the page at the glow's strongest point; 'x:disabled' = x at --disabled-opacity over --surface (3:1 is enough for disabled text). */
 export const PAIRS = [
   ...['text', 'text-strong', 'text-muted', 'accent-text', 'chart-text'].flatMap((t) =>
     ['bg', 'glow', 'glass', 'surface', 'surface-muted'].map((b) => [t, b]),
   ),
   ['on-accent', 'accent'],
+  ['on-danger', 'danger'],
+  ['bg', 'text-strong'], // Tooltip: text-page on bg-strong
+  ['warn', 'warn-soft'], // Badge
+  ['ok', 'ok-soft'], // Badge
+  ['text-strong:disabled', 'surface'],
+  ['on-accent:disabled', 'accent:disabled'],
   ['error-text', 'error-bg'],
   ['on-banner', 'banner-bg'],
   ['text-strong', 'ok-soft'],
@@ -60,12 +84,23 @@ export const PAIRS = [
 ];
 
 export function check(vars) {
-  const bg = rgba(vars.bg);
-  const glow = ['glow-1', 'glow-2', 'glow-3'].reduce((acc, k) => over(rgba(vars[k]), acc), bg);
+  const val = (k) => {
+    let v = vars[k];
+    for (let m; (m = v?.match(/^var\(--([a-z0-9-]+)\)$/)); ) v = vars[m[1]];
+    return v;
+  };
+  const bg = rgba(val('bg'));
+  const glow = ['glow-1', 'glow-2', 'glow-3'].reduce((acc, k) => over(rgba(val(k)), acc), bg);
   // 'glass' = the admin header and sidebar: --surface at 85% over the glow's strongest point (bg-surface/85).
-  const glass = over([...rgba(vars.surface).slice(0, 3), 0.85], glow);
-  const colour = (k) => (k === 'glow' ? glow : k === 'glass' ? glass : over(rgba(vars[k]), bg));
-  return PAIRS.map(([t, b]) => ({ text: t, on: b, ratio: ratio(colour(t), colour(b)) }));
+  const glass = over([...rgba(val('surface')).slice(0, 3), 0.85], glow);
+  const colour = (k) => {
+    if (k === 'glow') return glow;
+    if (k === 'glass') return glass;
+    const [name, state] = k.split(':');
+    const c = rgba(val(name));
+    return state ? over([...c.slice(0, 3), c[3] * Number(val('disabled-opacity'))], rgba(val('surface'))) : over(c, bg);
+  };
+  return PAIRS.map(([t, b]) => ({ text: t, on: b, ratio: ratio(colour(t), colour(b)), min: t.endsWith(':disabled') ? MIN_DISABLED : MIN }));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -74,11 +109,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let bad = 0;
   for (const [name, vars] of Object.entries(themes)) {
     for (const r of check(vars)) {
-      const ok = r.ratio >= MIN;
+      const ok = r.ratio >= r.min;
       if (!ok) bad++;
       if (!ok || process.argv.includes('--all')) console.log(`${ok ? 'ok  ' : 'FAIL'} ${name} --${r.text} on ${r.on}: ${r.ratio.toFixed(2)}`);
     }
   }
-  console.log(bad ? `❌ ${bad} pair(s) under ${MIN}:1` : `✅ all ${PAIRS.length * 2} pairs ≥ ${MIN}:1 (light + dark)`);
+  console.log(bad ? `❌ ${bad} pair(s) under their minimum` : `✅ all ${PAIRS.length * 2} pairs pass (light + dark; text ≥ ${MIN}:1, disabled ≥ ${MIN_DISABLED}:1)`);
   process.exit(bad ? 1 : 0);
 }

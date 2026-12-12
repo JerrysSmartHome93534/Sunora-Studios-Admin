@@ -10,7 +10,7 @@
 
 <Dialog.Root bind:open>
   <Dialog.Portal>
-    <Dialog.Overlay class="fixed inset-0 z-[200] bg-black/50" />
+    <Dialog.Overlay class="fixed inset-0 z-[200] bg-overlay" />
     <Dialog.Content class={cn('fixed top-1/2 left-1/2 z-[201] max-h-[85vh] w-[min(92vw,34rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card border border-line bg-surface p-5 shadow-[var(--shadow-lift)]', cls)}>
       <div class="mb-3 flex items-start justify-between gap-4">
         <Dialog.Title class="text-lg font-semibold text-strong">{title}</Dialog.Title>

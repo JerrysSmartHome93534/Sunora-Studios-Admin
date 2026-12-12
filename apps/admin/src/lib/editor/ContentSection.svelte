@@ -1,12 +1,14 @@
 <script lang="ts">
   // The body of /pages. ?item=<uuid> opens the editor, ?view=trash the trash; otherwise the page tree. Site and
   // locale come from the shell switchers. Entries (blog, portfolio...) live in EntriesSection.svelte.
+  import { untrack } from 'svelte';
   import Plus from '@lucide/svelte/icons/plus';
   import Trash from '@lucide/svelte/icons/trash-2';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import PageHead from '#lib/components/shell/PageHead.svelte';
   import Button from '#lib/components/ui/Button.svelte';
+  import { takeCreateFlag } from '#lib/create-flag.ts';
   import { m, t } from '#lib/i18n.ts';
   import { context } from '#lib/stores/context.svelte.ts';
   import { session } from '#lib/stores/session.svelte.ts';
@@ -25,6 +27,9 @@
   let creating = $state(false);
   let createParent = $state<string | null>(null);
   let tree = $state<TreeNode[]>([]);
+  $effect(() => {
+    if (takeCreateFlag(page.url)) untrack(() => ((createParent = null), (creating = true)));
+  });
 
   const withParams = (params: Record<string, string | null>): string => {
     const u = new URL(page.url.href);

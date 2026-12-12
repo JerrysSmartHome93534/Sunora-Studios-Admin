@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fakeRateLimit } from '@tpl/admin-core/auth/ratelimit';
-import { body } from '../../../../../packages/admin-core/test/content/harness.ts';
+import { body, T0 } from '../../../../../packages/admin-core/test/content/harness.ts';
 import { memoryBucket } from '../../../../../database/test-r2.ts';
 import { mediaBase } from './content.ts';
 import { pageOf, respOf, tagsOf, world, xmlElements } from './test-world.ts';
@@ -242,7 +242,7 @@ describe('preview links', () => {
     await w.t.call('PATCH', `/api/content/${live.uuid}`, { row_version: live.row_version, data: { title: 'Draft title', blocks: body('draft body') } });
     const link = (await w.t.call('POST', `/api/content/${live.uuid}/preview-link`, {})).body;
     expect(link.url).toMatch(/\/preview\/.{40,}$/);
-    const o = pageOf(await w.get(`/preview/${link.token}`));
+    const o = pageOf(await w.get(`/preview/${link.token}`, 'main.localhost', {}, { now: T0 }));
     expect(o.built.view.item.title).toBe('Draft title');
     expect(JSON.stringify(o.built.view.item.blocks)).toContain('draft body');
     expect(o.headers.get('x-robots-tag')).toBe('noindex');
@@ -256,19 +256,19 @@ describe('preview links', () => {
     // a never-published item is shown from its in-place draft
     const fresh = await w.t.create('page', 'Never published', { slug: 'np' });
     const l2 = (await w.t.call('POST', `/api/content/${fresh.uuid}/preview-link`, {})).body;
-    expect(pageOf(await w.get(`/preview/${l2.token}`)).built.view.item.title).toBe('Never published');
+    expect(pageOf(await w.get(`/preview/${l2.token}`, 'main.localhost', {}, { now: T0 })).built.view.item.title).toBe('Never published');
     expect(pageOf(await w.get('/np/')).built.status).toBe(404);
     // wrong token, too short, another site's host
-    expect(pageOf(await w.get(`/preview/${'a'.repeat(43)}`)).built.status).toBe(404);
-    expect(pageOf(await w.get('/preview/short')).built.status).toBe(404);
-    expect(pageOf(await w.get(`/preview/${link.token}`, 'talent.localhost')).built.status).toBe(404);
+    expect(pageOf(await w.get(`/preview/${'a'.repeat(43)}`, 'main.localhost', {}, { now: T0 })).built.status).toBe(404);
+    expect(pageOf(await w.get('/preview/short', 'main.localhost', {}, { now: T0 })).built.status).toBe(404);
+    expect(pageOf(await w.get(`/preview/${link.token}`, 'talent.localhost', {}, { now: T0 })).built.status).toBe(404);
     // expired (72 h)
-    const late = new Date(Date.now() + 73 * 3_600_000);
+    const late = new Date(T0.getTime() + 73 * 3_600_000);
     expect(pageOf(await w.get(`/preview/${link.token}`, 'main.localhost', {}, { now: late })).built.status).toBe(404);
     // revoked
     const rev = await w.t.call('DELETE', `/api/content/${live.uuid}/preview-link/${link.uuid}`);
     expect(rev.status).toBe(200);
-    expect(pageOf(await w.get(`/preview/${link.token}`)).built.status).toBe(404);
+    expect(pageOf(await w.get(`/preview/${link.token}`, 'main.localhost', {}, { now: T0 })).built.status).toBe(404);
     // the preview path (it holds the secret token) is never written to the 404 log
     expect(JSON.stringify(w.points)).not.toContain('preview');
   });

@@ -36,7 +36,7 @@
 
 <ul
   class="flex flex-col gap-1 {depth ? 'ml-6 border-l border-line pl-2' : ''} {drag.active && !items.length ? 'min-h-8 rounded-card border border-dashed border-line' : 'min-h-1'}"
-  use:dragHandleZone={{ items, type: 'page-tree', flipDurationMs: 120, dropTargetStyle: { outline: '2px dashed var(--color-ring, #2563eb)' } }}
+  use:dragHandleZone={{ items, type: 'page-tree', flipDurationMs: 120, dropTargetStyle: { outline: '2px dashed var(--accent-border)' } }}
   onconsider={consider}
   onfinalize={finalize}
   aria-label={depth ? m.ed_tree_children() : m.ed_tree_label()}
@@ -47,7 +47,7 @@
       <div class="flex items-center gap-2 rounded-card border border-line bg-surface px-2 py-1.5">
         <span use:dragHandle class="cursor-grab text-muted" aria-label={m.ed_tree_drag({ title: n.title })} data-testid="drag-{n.uuid}"><GripVertical class="size-4" aria-hidden="true" /></span>
         <input type="checkbox" value={n.uuid} bind:group={selected} aria-label={m.ed_select_item({ title: n.title })} />
-        <a class="min-w-0 flex-1 truncate font-medium text-strong hover:underline" href={href(n.uuid)}>{n.title || m.ed_untitled()}</a>
+        <a class="min-w-0 flex-1 truncate font-medium text-strong hover:underline" href={href(n.uuid)} title={n.title || m.ed_untitled()}>{n.title || m.ed_untitled()}</a>
         <span class="hidden text-xs text-muted sm:inline">{n.path}</span>
         <Badge tone={n.status === 'published' ? 'ok' : 'neutral'}>{t(`ed_status_${n.status}`)}</Badge>
         {#if n.has_pending_draft}<Badge tone="warn">{m.ed_pending()}</Badge>{/if}

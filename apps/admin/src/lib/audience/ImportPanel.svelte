@@ -123,7 +123,7 @@
         {#if preview.rows.length}
           <Table caption={m.au_imp_first_rows()}>
             <thead><tr>{#each preview.columns as c, i (i)}<th>{c.column || '—'}</th>{/each}</tr></thead>
-            <tbody data-testid="import-preview">{#each preview.rows as r, ri (ri)}<tr>{#each preview.columns as _c, ci (ci)}<td class="max-w-48 truncate">{r[ci] ?? ''}</td>{/each}</tr>{/each}</tbody>
+            <tbody data-testid="import-preview">{#each preview.rows as r, ri (ri)}<tr>{#each preview.columns as _c, ci (ci)}<td class="max-w-48 truncate" title={r[ci] ?? ''}>{r[ci] ?? ''}</td>{/each}</tr>{/each}</tbody>
           </Table>
         {/if}
         <p class="text-sm text-muted">{m.au_imp_total({ n: preview.total })}</p>

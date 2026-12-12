@@ -40,6 +40,19 @@ RFC 8414 + RFC 9728 metadata.
 
 A module turned off in `modules` removes its tools.
 
+### Reserved (not built)
+Names held for the skeleton modules so sites don't invent their own. Same guards as above: no publish, no delete,
+drafts only; a reply is a draft a human sends.
+| Tool | Kind | Module | Design |
+|---|---|---|---|
+| `list_tickets`, `get_ticket` | read | helpdesk | `HELPDESK.md` |
+| `create_ticket` | write | helpdesk | `HELPDESK.md` |
+| `draft_reply` | write (draft only) | helpdesk | `HELPDESK.md` |
+| `get_timeline` | read | crm | `CRM.md` |
+| `add_note` | write | crm | `CRM.md` |
+| `list_bookings` | read | booking | `BOOKING.md` |
+| `create_booking` | write | booking | `BOOKING.md` |
+
 ## Guards (never optional)
 - **No publish, no delete, no settings tools.** A human publishes in the admin console; site settings and code
   injection are never reachable from MCP.

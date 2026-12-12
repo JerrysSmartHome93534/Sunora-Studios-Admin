@@ -66,5 +66,8 @@ Copy into Postgres on JNODE for heavy querying (D1 is for writing).
 | ops | `mcp_tool_call`, `table_count_snapshot`, `email_outbox`, `purge_job` (cache tags to purge, status, attempts) |
 | search | `search_index` (FTS5: published title, summary, body per item and locale) |
 | locales | `site_locale` (site, locale_code, is_default) |
+| helpdesk (0016) | `mailbox`, `ticket`, `ticket_message` (append-only), `ticket_attachment` (append-only), `ticket_event` (append-only) |
+| crm (0017) | `organization`, `contact_organization`, `contact_note` |
+| booking (0018) | `booking_type`, `availability_rule`, `booking` |
 Source: Armando `website_armando_rivera/database/migrations/0001-0015`; `release`, `job_run`,
 `table_count_snapshot`, `email_outbox` from Neighborhood Blocks v5.

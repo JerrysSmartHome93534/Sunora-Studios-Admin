@@ -11,7 +11,7 @@
     disabled?: boolean;
   }
   let { items, label, trigger }: { items: MenuItem[]; label: string; trigger: Snippet<[Record<string, unknown>]> } = $props();
-  const itemClass = 'flex cursor-pointer items-center gap-2 rounded-card px-3 py-2 text-sm text-fg outline-none data-[disabled]:opacity-50 data-[highlighted]:bg-surface-muted data-[highlighted]:text-strong';
+  const itemClass = 'flex cursor-pointer items-center gap-2 rounded-card px-3 py-2 text-sm text-fg outline-none data-[disabled]:opacity-[var(--disabled-opacity)] data-[highlighted]:bg-surface-muted data-[highlighted]:text-strong';
 </script>
 
 <DropdownMenu.Root>

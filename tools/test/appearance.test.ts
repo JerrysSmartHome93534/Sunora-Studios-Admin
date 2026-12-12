@@ -8,19 +8,19 @@ const base = parseTokens(readFileSync(new URL('../../packages/theme/src/tokens.c
 const strip = (v: Record<string, string>) => Object.fromEntries(Object.entries(v).map(([k, x]) => [k.replace(/^--/, ''), x]));
 
 describe('appearance palettes', () => {
-  it('the default palette matches tokens.css', () => {
-    const norm = (x: string) => x.replace(/\s/g, '').toLowerCase().replace(/(\d)?\.(\d+)\)$/, (_m, d, f) => `${d ?? '0'}.${f})`);
-    for (const mode of ['light', 'dark'] as const) {
-      const v = strip(themeVars(DEFAULT_PREFS, mode));
-      for (const k of ['accent', 'on-accent', 'accent-text', 'glow-1', 'glow-2', 'glow-3']) expect(norm(v[k]!), `${mode} ${k}`).toBe(norm(base[mode][k]!));
-    }
+  it('the default look sets nothing, so tokens.css applies', () => {
+    for (const mode of ['light', 'dark'] as const) expect(themeVars(DEFAULT_PREFS, mode)).toEqual({});
+  });
+
+  it('other palettes override only the accent and glow colours', () => {
+    expect(Object.keys(themeVars({ ...DEFAULT_PREFS, accent: 'teal' }, 'dark')).sort()).toEqual(['--accent', '--accent-text', '--glow-1', '--glow-2', '--glow-3', '--on-accent']);
   });
 
   it('every palette, mode, background and high-contrast choice meets WCAG AA', () => {
     const weak: string[] = [];
     for (const p of PALETTES) for (const mode of ['light', 'dark'] as const) for (const high_contrast of [false, true]) for (const background of BACKGROUNDS) {
       const vars = { ...base[mode], ...strip(themeVars({ accent: p.code, background, high_contrast }, mode)) };
-      for (const r of check(vars) as { text: string; on: string; ratio: number }[]) if (r.ratio < 4.5) weak.push(`${p.code} ${mode} hc=${high_contrast} ${background}: --${r.text} on ${r.on} ${r.ratio.toFixed(2)}`);
+      for (const r of check(vars) as { text: string; on: string; ratio: number; min: number }[]) if (r.ratio < r.min) weak.push(`${p.code} ${mode} hc=${high_contrast} ${background}: --${r.text} on ${r.on} ${r.ratio.toFixed(2)}`);
     }
     expect(weak).toEqual([]);
   });
@@ -52,5 +52,9 @@ describe('appearance preferences', () => {
 
   it('plain background turns the glow off', () => {
     expect(themeVars({ accent: 'rose', background: 'plain', high_contrast: false }, 'dark')['--bg-glow']).toBe('none');
+  });
+
+  it('soft background halves the glow without touching its colours', () => {
+    expect(themeVars({ ...DEFAULT_PREFS, background: 'soft' }, 'light')).toEqual({ '--glow-strength': '50%' });
   });
 });

@@ -1,10 +1,11 @@
-// The one registry of console sections. The sidebar, routes, help drawer, shortcuts and placeholders all read it.
+// The one registry of console sections. The rail and area panels, routes, help drawer, shortcuts and placeholders all read it.
 // Labels and help are message keys (messages/{en,es}.json), never text, so a section is translated in one place.
 // Exception: one Entries section per collection (site.config.jsonc collections[], from /api/session), labelled with
 // the collection's own label from the config.
 
 export type SectionData = 'real' | 'mixed' | 'sample';
-export type GroupId = 'overview' | 'content' | 'audience' | 'insights' | 'operations' | 'settings';
+/** The seven navigation areas (rail icons). */
+export type GroupId = 'home' | 'content' | 'people' | 'insights' | 'setup' | 'system' | 'settings';
 
 export interface Section {
   id: string;
@@ -36,13 +37,14 @@ export interface SectionCollection {
   list_style: string;
 }
 
-export const GROUPS: readonly { id: GroupId; labelKey: string }[] = [
-  { id: 'overview', labelKey: 'group_overview' },
-  { id: 'content', labelKey: 'group_content' },
-  { id: 'audience', labelKey: 'group_audience' },
-  { id: 'insights', labelKey: 'group_insights' },
-  { id: 'operations', labelKey: 'group_operations' },
-  { id: 'settings', labelKey: 'group_settings' },
+export const GROUPS: readonly { id: GroupId; labelKey: string; icon: string }[] = [
+  { id: 'home', labelKey: 'area_home', icon: 'layout-dashboard' },
+  { id: 'content', labelKey: 'area_content', icon: 'file-text' },
+  { id: 'people', labelKey: 'area_people', icon: 'users' },
+  { id: 'insights', labelKey: 'area_insights', icon: 'chart-line' },
+  { id: 'setup', labelKey: 'area_setup', icon: 'wrench' },
+  { id: 'system', labelKey: 'area_system', icon: 'heart-pulse' },
+  { id: 'settings', labelKey: 'area_settings', icon: 'settings' },
 ];
 
 const s = (id: string, group: GroupId, icon: string, module: string, route: string, data: SectionData, key: string): Section => ({
@@ -58,32 +60,34 @@ const s = (id: string, group: GroupId, icon: string, module: string, route: stri
 });
 
 export const SECTIONS: readonly Section[] = [
-  s('overview', 'overview', 'layout-dashboard', 'overview', '/', 'real', 'o'),
+  s('overview', 'home', 'layout-dashboard', 'overview', '/', 'real', 'o'),
 
   s('pages', 'content', 'file-text', 'content', '/pages', 'real', 'p'),
   s('board', 'content', 'kanban', 'board', '/board', 'real', 'b'),
   s('calendar', 'content', 'calendar-days', 'content', '/calendar', 'real', 'c'),
   s('media', 'content', 'image', 'media', '/media', 'real', 'm'),
-  s('snippets', 'content', 'puzzle', 'content', '/snippets', 'real', 's'),
-  s('menus', 'content', 'menu', 'content', '/menus', 'real', 'n'),
-  s('tags', 'content', 'tags', 'content', '/tags', 'real', 'e'),
-  s('redirects', 'content', 'corner-up-right', 'content', '/redirects', 'real', 'r'),
-  s('forms', 'content', 'clipboard-list', 'inbox', '/forms', 'real', 'f'),
+  s('snippets', 'setup', 'puzzle', 'content', '/snippets', 'real', 's'),
+  s('menus', 'setup', 'menu', 'content', '/menus', 'real', 'n'),
+  s('tags', 'setup', 'tags', 'content', '/tags', 'real', 'e'),
+  s('redirects', 'setup', 'corner-up-right', 'content', '/redirects', 'real', 'r'),
+  s('forms', 'setup', 'clipboard-list', 'inbox', '/forms', 'real', 'f'),
 
-  s('messages', 'audience', 'inbox', 'inbox', '/messages', 'real', 'i'),
-  s('contacts', 'audience', 'users', 'contacts', '/contacts', 'real', 'k'),
+  s('messages', 'people', 'inbox', 'inbox', '/messages', 'real', 'i'),
+  s('contacts', 'people', 'users', 'contacts', '/contacts', 'real', 'k'),
+  s('organizations', 'people', 'building-2', 'crm', '/organizations', 'real', ''),
+  s('bookings', 'people', 'calendar-check', 'booking', '/bookings', 'real', 'w'),
 
   s('analytics', 'insights', 'chart-line', 'analytics', '/analytics', 'real', 'y'),
   s('visits', 'insights', 'gauge', 'visits', '/visitors', 'real', 'v'),
 
-  s('sites', 'operations', 'heart-pulse', 'health', '/sites', 'real', 'h'),
-  s('releases', 'operations', 'rocket', 'releases', '/releases', 'real', 'l'),
-  s('data_health', 'operations', 'database', 'data_health', '/data-health', 'real', 'd'),
-  s('mcp_usage', 'operations', 'bot', 'mcp_usage', '/mcp-usage', 'real', 'x'),
-  s('budget', 'operations', 'wallet', 'budget', '/budget', 'real', 'u'),
-  s('audit', 'operations', 'scroll-text', 'audit', '/audit', 'real', 'a'),
-  s('jobs', 'operations', 'timer', 'data_health', '/jobs', 'real', 'j'),
-  s('email', 'operations', 'mail', 'inbox', '/email', 'real', 'q'),
+  s('sites', 'system', 'heart-pulse', 'health', '/sites', 'real', 'h'),
+  s('releases', 'system', 'rocket', 'releases', '/releases', 'real', 'l'),
+  s('data_health', 'system', 'database', 'data_health', '/data-health', 'real', 'd'),
+  s('mcp_usage', 'system', 'bot', 'mcp_usage', '/mcp-usage', 'real', 'x'),
+  s('budget', 'system', 'wallet', 'budget', '/budget', 'real', 'u'),
+  s('audit', 'system', 'scroll-text', 'audit', '/audit', 'real', 'a'),
+  s('jobs', 'system', 'timer', 'data_health', '/jobs', 'real', 'j'),
+  s('email', 'system', 'mail', 'inbox', '/email', 'real', 'q'),
 
   s('site_settings', 'settings', 'globe', 'settings', '/settings/site', 'real', 'z'),
   s('admin_settings', 'settings', 'settings', 'settings', '/settings/admin', 'real', 'g'),
@@ -120,8 +124,15 @@ export function allSections(collections?: readonly SectionCollection[] | null): 
 export const visibleSections = (modules: Record<string, boolean> | null | undefined, collections?: readonly SectionCollection[] | null): Section[] =>
   allSections(collections).filter((x) => moduleEnabled(modules, x.module));
 
-/** Visible sections grouped for the sidebar; groups with no visible section are dropped. */
-export function groupedSections(modules: Record<string, boolean> | null | undefined, collections?: readonly SectionCollection[] | null): { id: GroupId; labelKey: string; items: Section[] }[] {
+export interface Area {
+  id: GroupId;
+  labelKey: string;
+  icon: string;
+  items: Section[];
+}
+
+/** Visible sections grouped by area; areas with no visible section are dropped. */
+export function groupedSections(modules: Record<string, boolean> | null | undefined, collections?: readonly SectionCollection[] | null): Area[] {
   const vis = visibleSections(modules, collections);
   return GROUPS.map((g) => ({ ...g, items: vis.filter((x) => x.group === g.id) })).filter((g) => g.items.length > 0);
 }

@@ -14,7 +14,7 @@
 
 <Select.Root type="single" bind:value items={options} onValueChange={(v: string) => onchange?.(v)}>
   <Select.Trigger aria-label={label} class={cn('inline-flex h-9 min-w-32 items-center justify-between gap-2 rounded-card border border-line bg-surface px-3 text-sm text-strong', cls)}>
-    <span class="truncate">{shown}</span>
+    <span class="truncate" title={shown}>{shown}</span>
     <ChevronDown class="size-4 shrink-0 text-muted" aria-hidden="true" />
   </Select.Trigger>
   <Select.Portal>

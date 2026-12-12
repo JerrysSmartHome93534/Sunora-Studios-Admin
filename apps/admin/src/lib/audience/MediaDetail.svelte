@@ -225,7 +225,7 @@
               <h3 id="d-replace" class="text-sm font-semibold text-strong">{m.au_replace_title()}</h3>
               <p class="text-sm text-muted">{m.au_replace_help()}</p>
               <div class="flex flex-wrap items-center gap-3">
-                <label class="inline-flex h-9 cursor-pointer items-center gap-2 rounded-card border border-line bg-surface px-4 text-sm font-medium hover:bg-surface-muted focus-within:outline-2 focus-within:outline-ring {replacing ? 'pointer-events-none opacity-50' : ''}">
+                <label class="inline-flex h-9 cursor-pointer items-center gap-2 rounded-card border border-line bg-surface px-4 text-sm font-medium hover:bg-surface-muted focus-within:outline-2 focus-within:outline-ring {replacing ? 'pointer-events-none opacity-[var(--disabled-opacity)]' : ''}">
                   <RefreshCw class="size-4" aria-hidden="true" />{m.au_replace_btn()}
                   <input type="file" class="sr-only" accept={item.kind === 'image' ? ORIGINAL_ACCEPT : DOCUMENT_ACCEPT} disabled={replacing} data-testid="replace-input" onchange={(e) => (void replace(e.currentTarget.files?.[0]), (e.currentTarget.value = ''))} />
                 </label>

@@ -1,10 +1,10 @@
 > ⚠️ PRIVATE — © Jerry Reinitz, All Rights Reserved. Proprietary source; not to be taken or used in any way
 > without written consent. See LICENSE, PRIVACY.md and THIRD_PARTY_NOTICES.md.
 
-# website_admin_module_template — the admin.* console template (v1.2.0)
+# blank_admin_module_site_template — the admin.* console template (v1.3.0)
 
 The code of `_tpl_admin`: the standard admin console (`admin.<domain>`) and public site renderer for our Cloudflare
-websites. This repository is a snapshot of the template's `01_git_repo` at tag `v1.2.0`; the template folder around
+websites. This repository is a snapshot of the template's `01_git_repo` at tag `v1.3.0`; the template folder around
 it (site.config.jsonc, CLAUDE.md, testing and brand folders) and the full history stay on JDEV. Releases:
 `CHANGELOG.md`. New site: `docs/ADAPTING.md`. Taking releases: `docs/UPGRADING.md`. Rules: `standards/`.
 

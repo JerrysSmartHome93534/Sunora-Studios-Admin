@@ -284,7 +284,7 @@
           class="flex min-h-24 flex-1 flex-col gap-2 p-2"
           aria-label={stageLabel(stage)}
           data-testid="col-{stage}"
-          use:dndzone={{ items: columns[stage], flipDurationMs: 120, type: 'card', dropTargetStyle: { outline: '2px solid var(--color-ring, #888)' } }}
+          use:dndzone={{ items: columns[stage], flipDurationMs: 120, type: 'card', dropTargetStyle: { outline: '2px solid var(--accent-border)' } }}
           onconsider={(e) => consider(stage, e)}
           onfinalize={(e) => finalize(stage, e)}
         >

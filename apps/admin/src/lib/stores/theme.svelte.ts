@@ -8,7 +8,6 @@ export type Theme = Resolved;
 const CACHE = 'admin-appearance';
 const LEGACY = 'admin-theme';
 const SIZE = 'admin-text-size';
-const BASE_PX = 15;
 
 const store = {
   get(key: string): string | null {
@@ -112,7 +111,7 @@ class ThemeState {
     root.dataset.theme = this.effective;
     for (const name of THEME_VAR_NAMES) root.style.removeProperty(name);
     for (const [k, v] of Object.entries(themeVars(this.prefs, this.effective))) root.style.setProperty(k, v);
-    root.style.fontSize = this.textSize === 100 ? '' : `${(BASE_PX * this.textSize) / 100}px`;
+    root.style.fontSize = this.textSize === 100 ? '' : `${(parseFloat(getComputedStyle(root).getPropertyValue('--fs-root')) * this.textSize) / 100}px`;
     root.dataset.contrast = this.prefs.high_contrast ? 'high' : 'normal';
     clearTimeout(this.timer);
     if (this.prefs.mode === 'schedule') this.timer = setTimeout(() => this.apply(), msUntilNextFlip(this.prefs, new Date()) + 1000);

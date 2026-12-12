@@ -9,7 +9,8 @@ import { CHALLENGE_COOKIE, SESSION_COOKIE, SESSION_TTL_S, openValue, sessionOf, 
 import { accessEnv, ctx, freshDb, jsonB64u } from './helpers.ts';
 
 const SECRET = 'test-secret-test-secret-test-secret-0123';
-const T0 = new Date('2026-11-26T12:00:00.000Z');
+// One clock: derived from the real time, because session checks in the handler read Date.now().
+const T0 = new Date(Math.floor(Date.now() / 1000) * 1000);
 const at = (ms: number) => new Date(T0.getTime() + ms);
 const H = 3_600_000;
 

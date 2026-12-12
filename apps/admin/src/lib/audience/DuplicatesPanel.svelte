@@ -73,7 +73,7 @@
           <div class="grid gap-3 sm:grid-cols-2">
             {#each [{ k: 'a', name: d.a_name, uuid: d.a_uuid }, { k: 'b', name: d.b_name, uuid: d.b_uuid }] as side (side.k)}
               <div class="flex min-w-0 flex-col gap-2 rounded-card border border-line p-3">
-                <button type="button" class="truncate text-left font-medium text-accent underline" onclick={() => onopen(side.uuid)} data-testid="dup-open-{side.k}">{side.name || m.au_unnamed()}</button>
+                <button type="button" class="truncate text-left font-medium text-accent underline" onclick={() => onopen(side.uuid)} title={side.name || m.au_unnamed()} data-testid="dup-open-{side.k}">{side.name || m.au_unnamed()}</button>
                 {#if d.status === 'open'}
                   <Button size="sm" disabled={busy} onclick={() => void decide(d, side.k as 'a' | 'b')} data-testid="dup-merge-{side.k}">{m.au_dup_keep_this()}</Button>
                 {/if}

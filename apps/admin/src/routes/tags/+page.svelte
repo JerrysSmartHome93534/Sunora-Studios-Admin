@@ -213,7 +213,7 @@
                   <td class="font-medium text-strong">{tg.display}</td>
                   <td class="font-mono text-xs">{tg.slug}</td>
                   <td class="text-right tabular-nums">{tg.uses ?? 0}</td>
-                  <td class="max-w-xs truncate text-muted">{tg.description}</td>
+                  <td class="max-w-xs truncate text-muted" title={tg.description}>{tg.description}</td>
                   <td class="text-right whitespace-nowrap">
                     <Button variant="ghost" size="icon" aria-label={m.sx_edit_named({ name: tg.display })} onclick={() => openTag(tg)}><Pencil class="size-4" aria-hidden="true" /></Button>
                     <Button variant="ghost" size="icon" aria-label={m.sx_delete_named({ name: tg.display })} onclick={() => ((delTag = tg), (delTagOpen = true))}><Trash class="size-4" aria-hidden="true" /></Button>
@@ -235,7 +235,7 @@
                 <tr data-author={a.slug}>
                   <td class="font-medium text-strong">{a.display_name}</td>
                   <td class="font-mono text-xs">{a.slug}</td>
-                  <td class="max-w-xs truncate text-muted">{a.bio[scope.locale] ?? ''}</td>
+                  <td class="max-w-xs truncate text-muted" title={a.bio[scope.locale] ?? ''}>{a.bio[scope.locale] ?? ''}</td>
                   <td class="text-right whitespace-nowrap">
                     <Button variant="ghost" size="icon" aria-label={m.sx_edit_named({ name: a.display_name })} onclick={() => openAuthor(a)}><Pencil class="size-4" aria-hidden="true" /></Button>
                     <Button variant="ghost" size="icon" aria-label={m.sx_delete_named({ name: a.display_name })} onclick={() => ((delAuthor = a), (delAuthorOpen = true))}><Trash class="size-4" aria-hidden="true" /></Button>

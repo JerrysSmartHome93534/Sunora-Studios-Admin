@@ -5,6 +5,7 @@
   import ClipboardList from '@lucide/svelte/icons/clipboard-list';
   import Plus from '@lucide/svelte/icons/plus';
   import Trash2 from '@lucide/svelte/icons/trash-2';
+  import { page } from '$app/state';
   import Empty from '#lib/components/shell/Empty.svelte';
   import LoadError from '#lib/components/shell/LoadError.svelte';
   import PageHead from '#lib/components/shell/PageHead.svelte';
@@ -16,6 +17,7 @@
   import Switch from '#lib/components/ui/Switch.svelte';
   import Table from '#lib/components/ui/Table.svelte';
   import { api, ApiError, SessionEndedError } from '#lib/api.ts';
+  import { takeCreateFlag } from '#lib/create-flag.ts';
   import { m, t } from '#lib/i18n.ts';
   import { session } from '#lib/stores/session.svelte.ts';
   import { toasts } from '#lib/stores/toast.svelte.ts';
@@ -96,6 +98,9 @@
     touched = {};
     editing = true;
   }
+  $effect(() => {
+    if (takeCreateFlag(page.url)) untrack(startNew);
+  });
   function startEdit(f: FormEntry): void {
     current = f;
     display = f.display;

@@ -69,8 +69,8 @@
     }
   ],
   "vars": {
-    "VERSION": "1.2.0",
-    "TEMPLATE_VERSION": "1.2.0",
+    "VERSION": "1.3.0",
+    "TEMPLATE_VERSION": "1.3.0",
     "CRON_SCHEDULE": "*/5 * * * *",
     "CF_ACCOUNT_ID": "demo-account",
     "ACCESS_TEAM_DOMAIN": "dev-access.localhost",
@@ -88,7 +88,7 @@
     "ERASE_MESSAGES": "1",
     "BEACON_SAMPLE_RATE": "0",
     "AE_DATASET": "demo_visits",
-    "MODULES": "{\"overview\":true,\"health\":true,\"analytics\":true,\"visits\":true,\"inbox\":true,\"contacts\":true,\"content\":true,\"media\":true,\"board\":true,\"audit\":true,\"releases\":true,\"data_health\":true,\"mcp_usage\":true,\"budget\":true,\"settings\":true}",
+    "MODULES": "{\"overview\":true,\"health\":true,\"analytics\":true,\"visits\":true,\"inbox\":true,\"contacts\":true,\"content\":true,\"media\":true,\"board\":true,\"audit\":true,\"releases\":true,\"data_health\":true,\"mcp_usage\":true,\"budget\":true,\"settings\":true,\"helpdesk\":true,\"crm\":true,\"booking\":true}",
     "MCP_SERVER_NAME": "demo-admin",
     "MCP_DAILY_EDIT_CAP": "50",
     "MCP_LIST_MAX": "50",

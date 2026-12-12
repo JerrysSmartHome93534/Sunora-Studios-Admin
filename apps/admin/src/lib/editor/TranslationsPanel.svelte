@@ -59,7 +59,7 @@
         <span class="w-10 font-semibold text-strong uppercase">{r.locale}</span>
         <Badge tone={tone[r.status]}>{t(`ed_tr_${r.status}`)}</Badge>
         {#if r.is_default}<span class="text-xs text-muted">{m.ed_tr_default()}</span>{/if}
-        <span class="min-w-0 flex-1 truncate">{r.title ?? ''}</span>
+        <span class="min-w-0 flex-1 truncate" title={r.title ?? ''}>{r.title ?? ''}</span>
         {#if r.uuid && r.uuid !== uuid}<Button variant="outline" size="sm" onclick={() => open(r.uuid!, r.locale)}>{m.ed_open()}<span class="sr-only"> {r.locale}</span></Button>{/if}
         {#if r.status === 'missing'}<Button size="sm" disabled={busy} onclick={() => create(r.locale)} data-testid="create-translation-{r.locale}">{m.ed_tr_create()}<span class="sr-only"> {r.locale}</span></Button>{/if}
       </li>

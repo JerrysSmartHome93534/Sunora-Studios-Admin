@@ -57,7 +57,7 @@
     <p role="note" class="mb-4 rounded-card bg-warn-soft px-3 py-2 text-sm text-warn" data-testid="analytics-paused">{st.pausedAt ? m.kpi_paused({ time: new Date(st.pausedAt).toLocaleString(locale) }) : m.kpi_paused_unknown()}</p>
   {/if}
 
-  <div class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4" data-testid="kpi-grid">
+  <div class="grid grid-cols-[repeat(auto-fill,minmax(min(14rem,45%),1fr))] gap-4" data-testid="kpi-grid">
     <Kpi label={m.kpi_views()} value={r?.totals.views.toLocaleString()} trend={r ? trend(r.totals.views, r.prev_totals.views, 'up') : null} trendLabel={m.vs_prev({ days })} source={src} {asOf} state={r ? 'ok' : 'loading'} />
     <Kpi label={m.kpi_visits()} value={r?.totals.visits.toLocaleString()} trend={r ? trend(r.totals.visits, r.prev_totals.visits, 'up') : null} trendLabel={m.vs_prev({ days })} source={src} {asOf} state={r ? 'ok' : 'loading'} />
     <Kpi label={m.kpi_prev_visits()} value={r?.prev_totals.visits.toLocaleString()} hint={r ? `${longDay(r.prev_daily[0]?.date ?? '', locale)} – ${longDay(r.prev_daily.at(-1)?.date ?? '', locale)}` : undefined} source={src} {asOf} state={r ? 'ok' : 'loading'} />

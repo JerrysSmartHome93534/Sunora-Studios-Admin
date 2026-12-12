@@ -52,7 +52,7 @@
 <div class="flex flex-col gap-3" data-testid="revisions-panel">
   <p class="text-sm text-muted">{m.ed_rev_intro()}</p>
   {#if error}<p class="text-sm text-danger-text" role="alert">{error}</p>{/if}
-  <div class="overflow-x-auto rounded-card border border-line">
+  <div class="relative overflow-x-auto rounded-card border border-line">
     <table class="w-full text-sm [&_td]:border-t [&_td]:border-line [&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5 [&_th]:text-left">
       <caption class="sr-only">{m.ed_rev_caption()}</caption>
       <thead><tr><th>{m.ed_rev_a()}</th><th>{m.ed_rev_b()}</th><th>{m.ed_rev_version()}</th><th>{m.ed_rev_what()}</th><th>{m.ed_rev_who()}</th><th>{m.ed_rev_when()}</th><th><span class="sr-only">{m.ed_rev_actions()}</span></th></tr></thead>

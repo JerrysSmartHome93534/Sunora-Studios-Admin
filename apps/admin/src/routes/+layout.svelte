@@ -8,8 +8,8 @@
   import LoadError from '#lib/components/shell/LoadError.svelte';
   import SessionBanner from '#lib/components/shell/SessionBanner.svelte';
   import ShortcutsDialog from '#lib/components/shell/ShortcutsDialog.svelte';
-  import Sidebar from '#lib/components/shell/Sidebar.svelte';
-  import Sheet from '#lib/components/ui/Sheet.svelte';
+  import Rail from '#lib/components/shell/Rail.svelte';
+  import TabBar from '#lib/components/shell/TabBar.svelte';
   import Skeleton from '#lib/components/ui/Skeleton.svelte';
   import Toaster from '#lib/components/ui/Toaster.svelte';
   import { getLocale, m, t } from '#lib/i18n.ts';
@@ -39,7 +39,10 @@
 
   // After a client-side navigation, move focus to the page so keyboard and screen reader users start at the top.
   afterNavigate((nav) => {
-    if (nav.type !== 'enter' && nav.from?.url.pathname !== nav.to?.url.pathname) document.getElementById('main')?.focus({ preventScroll: true });
+    if (nav.type !== 'enter' && nav.from?.url.pathname !== nav.to?.url.pathname) {
+      ui.pickedArea = null;
+      document.getElementById('main')?.focus({ preventScroll: true });
+    }
   });
 
   const section = $derived(sectionForPath(page.url.pathname, session.data?.collections));
@@ -83,10 +86,10 @@
 <div class="flex min-h-screen flex-col">
   <Header />
   <div class="flex min-h-0 flex-1">
-    <aside class={cn('sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 flex-col border-r border-line bg-surface/85 backdrop-blur-md md:flex', ui.collapsed ? 'w-[var(--w-side-collapsed)]' : 'w-[var(--w-side)]')}>
-      <Sidebar />
+    <aside class={cn('sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 flex-col border-r border-line bg-surface/85 backdrop-blur-md md:flex', ui.panelOpen ? 'w-[calc(var(--w-rail)+var(--w-panel))]' : 'w-[var(--w-rail)]')}>
+      <Rail />
     </aside>
-    <main id="main" tabindex="-1" class="min-w-0 flex-1 p-4 outline-none md:p-6">
+    <main id="main" tabindex="-1" class="min-w-0 flex-1 p-4 pb-24 outline-none md:p-6">
       <div class="mx-auto max-w-[var(--w-admin)]">
         {#if session.loading && !session.data}
           <Skeleton class="mb-4 h-10 w-64" />
@@ -102,12 +105,7 @@
   </div>
 </div>
 
-<Sheet bind:open={ui.mobileNav} side="left" title={session.data?.project_name ?? ''}>
-  <Sidebar drawer onnavigate={() => (ui.mobileNav = false)} />
-  {#if session.data}
-    <p class="mt-3 border-t border-line pt-3 text-sm text-muted">{m.app_signed_in_as({ actor: session.data.actor })}<br />{m.app_version({ version: session.data.version })}</p>
-  {/if}
-</Sheet>
+<TabBar />
 <HelpDrawer />
 <ShortcutsDialog />
 <Toaster />

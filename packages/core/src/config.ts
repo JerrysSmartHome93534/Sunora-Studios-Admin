@@ -117,6 +117,9 @@ const modules = z.strictObject({
   mcp_usage: z.boolean(),
   budget: z.boolean(),
   settings: z.boolean(),
+  helpdesk: z.boolean(),
+  crm: z.boolean(),
+  booking: z.boolean(),
 });
 
 /** True for `localhost` and any `*.localhost` name: the dev-access identity server's home, never a real Access team. */

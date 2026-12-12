@@ -69,7 +69,7 @@
         <p class="text-xs text-muted uppercase">{host}</p>
         <p class="font-semibold text-strong">{shown.title || '—'}</p>
         <p class="line-clamp-2 text-sm text-fg">{shown.desc}</p>
-        <p class="mt-1 truncate text-xs text-muted">{host}{path}</p>
+        <p class="mt-1 truncate text-xs text-muted" title="{host}{path}">{host}{path}</p>
       </div>
     </div>
   </div>

@@ -206,7 +206,7 @@
           {#if scriptError[where]}<p role="alert" class="text-xs text-danger-text">{scriptError[where]}</p>{/if}
           <ul class="flex flex-col gap-1">
             {#each form[`${where}_scripts`] as u (u)}
-              <li class="flex items-center justify-between gap-2 rounded-card bg-surface-muted px-3 py-1 font-mono text-xs"><span class="truncate">{u}</span><Button variant="ghost" size="icon" class="size-6" aria-label={m.sx_remove()} onclick={() => (form[`${where}_scripts`] = form[`${where}_scripts`].filter((x) => x !== u))}><Trash class="size-3.5" aria-hidden="true" /></Button></li>
+              <li class="flex items-center justify-between gap-2 rounded-card bg-surface-muted px-3 py-1 font-mono text-xs"><span class="truncate" title={u}>{u}</span><Button variant="ghost" size="icon" class="size-6" aria-label={m.sx_remove()} onclick={() => (form[`${where}_scripts`] = form[`${where}_scripts`].filter((x) => x !== u))}><Trash class="size-3.5" aria-hidden="true" /></Button></li>
             {/each}
           </ul>
         </div>

@@ -3,6 +3,17 @@
 Each release is a git tag `vX.Y.Z`. Sites take a release with `git fetch template --tags && git merge vX.Y.Z`
 (`docs/UPGRADING.md`). Every entry ends with **Upgrade notes** for sites.
 
+## v1.3.0 — 2026-12-09
+- **Skeleton modules** `helpdesk`, `crm`, `booking`: design docs (`standards/HELPDESK.md`, `CRM.md`, `BOOKING.md`),
+  their tables, and Tickets / Organizations / Bookings sections showing "coming soon" until built. On by default.
+- `standards/EMAIL.md`: mail host and inbound/outbound research with a recommendation (mail host still undecided).
+- Tests: passkey and preview-link tests now use one clock (they broke once the real date passed the fixed 2026-11-26 test date).
+- MCP tool names reserved for the three modules (`standards/MCP.md`); `docs/ADAPTING.md` "3a" checklist.
+
+**Upgrade notes:** three migrations (0016_helpdesk, 0017_crm, 0018_booking) add empty tables only; no existing table
+changes. Add `"helpdesk": true, "crm": true, "booking": true` to `modules` in `site.config.jsonc` (the config check
+refuses a modules block without them); set any to `false` to hide it.
+
 ## 1.2.0 -- 2026-11-27
 - **Live demo on Cloudflare** config: `config/tpladmin.site.config.jsonc` + `config/tpladmin.state.json` (admin
   tpladmin, sample site tplsite, media tplmedia on epsiloneridani.cc; Workers Free; no cron; no MCP).

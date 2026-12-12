@@ -1,11 +1,14 @@
 import type { Component } from 'svelte';
 import Bot from '@lucide/svelte/icons/bot';
 import Briefcase from '@lucide/svelte/icons/briefcase';
+import Building2 from '@lucide/svelte/icons/building-2';
+import CalendarCheck from '@lucide/svelte/icons/calendar-check';
 import CalendarDays from '@lucide/svelte/icons/calendar-days';
 import ChartLine from '@lucide/svelte/icons/chart-line';
 import ClipboardList from '@lucide/svelte/icons/clipboard-list';
 import CornerUpRight from '@lucide/svelte/icons/corner-up-right';
 import Database from '@lucide/svelte/icons/database';
+import Ellipsis from '@lucide/svelte/icons/ellipsis';
 import FileText from '@lucide/svelte/icons/file-text';
 import Gauge from '@lucide/svelte/icons/gauge';
 import Globe from '@lucide/svelte/icons/globe';
@@ -25,17 +28,21 @@ import Settings from '@lucide/svelte/icons/settings';
 import Tags from '@lucide/svelte/icons/tags';
 import Timer from '@lucide/svelte/icons/timer';
 import Users from '@lucide/svelte/icons/users';
+import Wrench from '@lucide/svelte/icons/wrench';
 import Wallet from '@lucide/svelte/icons/wallet';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ICONS: Record<string, Component<any>> = {
   bot: Bot,
   briefcase: Briefcase,
+  'building-2': Building2,
+  'calendar-check': CalendarCheck,
   'calendar-days': CalendarDays,
   'chart-line': ChartLine,
   'clipboard-list': ClipboardList,
   'corner-up-right': CornerUpRight,
   database: Database,
+  ellipsis: Ellipsis,
   'file-text': FileText,
   gauge: Gauge,
   globe: Globe,
@@ -56,6 +63,7 @@ const ICONS: Record<string, Component<any>> = {
   timer: Timer,
   users: Users,
   wallet: Wallet,
+  wrench: Wrench,
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

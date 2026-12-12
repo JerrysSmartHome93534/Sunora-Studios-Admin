@@ -1,5 +1,5 @@
-// Chart colours come from the brand tokens (@tpl/theme/tokens.css, mapped in app.css). Canvas cannot use var(), so the
-// values are read from the live CSS at mount and again on every light/dark change.
+// Chart colours and sizes come from the brand tokens (@tpl/theme/tokens.css). Canvas cannot use var() or light-dark(), so
+// each token is resolved through a probe element at mount and again on every light/dark change.
 export interface Palette {
   /** Categorical hues in fixed order (--chart-1 ..): a series keeps its slot, never cycled. */
   series: string[];
@@ -17,44 +17,37 @@ export interface Palette {
   seqLow: string;
   seqHigh: string;
   font: string;
+  /** Axis, legend and label text, and tooltip text, in px. */
+  fontSize: number;
+  tipSize: number;
 }
 
-export const FALLBACK: Palette = {
-  series: ['#1E3B2C', '#7BB38F', '#2C5F78', '#E3B75A', '#C4586C', '#96412E'],
-  grid: 'rgba(16,19,16,.08)',
-  text: '#6F766F',
-  strong: '#101310',
-  surface: '#FFFFFF',
-  surfaceMuted: '#F7F4EC',
-  muted: '#646B64',
-  border: '#E6E5E0',
-  ok: '#2A6B45',
-  warn: '#7E4F0A',
-  danger: '#C2402A',
-  seqLow: '#F7F4EC',
-  seqHigh: '#1E3B2C',
-  font: 'system-ui, sans-serif',
-};
-
 export function readPalette(el: Element = document.documentElement): Palette {
-  const cs = getComputedStyle(el);
-  const v = (name: string, fallback: string): string => cs.getPropertyValue(name).trim() || fallback;
-  const series: string[] = [];
-  for (let i = 1; i <= 6; i++) series.push(v(`--chart-${i}`, FALLBACK.series[i - 1]!));
-  return {
-    series,
-    grid: v('--chart-grid', FALLBACK.grid),
-    text: v('--chart-text', FALLBACK.text),
-    strong: v('--text-strong', FALLBACK.strong),
-    surface: v('--surface', FALLBACK.surface),
-    surfaceMuted: v('--surface-muted', FALLBACK.surfaceMuted),
-    muted: v('--text-muted', FALLBACK.muted),
-    border: v('--border', FALLBACK.border),
-    ok: v('--ok', FALLBACK.ok),
-    warn: v('--warn', FALLBACK.warn),
-    danger: v('--danger', FALLBACK.danger),
-    seqLow: v('--surface-muted', FALLBACK.seqLow),
-    seqHigh: v('--chart-1', FALLBACK.seqHigh),
-    font: v('--font-body', FALLBACK.font),
+  const probe = el.appendChild(document.createElement('i'));
+  const read = (prop: 'color' | 'fontSize', token: string): string => {
+    probe.style[prop] = `var(${token})`;
+    return getComputedStyle(probe)[prop];
   };
+  const colour = (token: string): string => read('color', token);
+  const size = (token: string): number => parseFloat(read('fontSize', token));
+  const palette: Palette = {
+    series: [1, 2, 3, 4, 5, 6].map((i) => colour(`--chart-${i}`)),
+    grid: colour('--chart-grid'),
+    text: colour('--chart-text'),
+    strong: colour('--text-strong'),
+    surface: colour('--surface'),
+    surfaceMuted: colour('--surface-muted'),
+    muted: colour('--text-muted'),
+    border: colour('--border'),
+    ok: colour('--ok'),
+    warn: colour('--warn'),
+    danger: colour('--danger'),
+    seqLow: colour('--surface-muted'),
+    seqHigh: colour('--chart-1'),
+    font: getComputedStyle(el).getPropertyValue('--font-body').trim(),
+    fontSize: size('--fs-chart'),
+    tipSize: size('--fs-sm'),
+  };
+  probe.remove();
+  return palette;
 }

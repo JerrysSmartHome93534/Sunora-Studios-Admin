@@ -91,7 +91,7 @@
     <div class="relative mx-auto" style:width="{dispW}px" style:height="{dispH}px" data-testid="crop-stage">
       <canvas bind:this={canvas} class="block" aria-hidden="true"></canvas>
       <div
-        class="absolute shadow-[0_0_0_9999px_rgba(0,0,0,0.55)]"
+        class="absolute shadow-[0_0_0_9999px_var(--overlay)]"
         style:left="{crop.x * scale}px"
         style:top="{crop.y * scale}px"
         style:width="{crop.w * scale}px"

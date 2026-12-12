@@ -13,8 +13,8 @@ const tooltip = (p: Palette, extra: Option = {}): Option => ({
   borderColor: p.border,
   borderWidth: 1,
   padding: [8, 10],
-  textStyle: { color: p.strong, fontFamily: p.font, fontSize: 13 },
-  extraCssText: 'box-shadow:0 6px 18px rgba(0,0,0,.18);border-radius:8px;',
+  textStyle: { color: p.strong, fontFamily: p.font, fontSize: p.tipSize },
+  extraCssText: 'box-shadow:var(--shadow-lift);border-radius:8px;',
   confine: true,
   ...extra,
 });
@@ -25,11 +25,11 @@ const legend = (p: Palette, show: boolean, extra: Option = {}): Option => ({
   itemWidth: 14,
   itemHeight: 4,
   itemGap: 16,
-  textStyle: { color: p.text, fontFamily: p.font, fontSize: 12 },
+  textStyle: { color: p.text, fontFamily: p.font, fontSize: p.fontSize },
   ...extra,
 });
 
-const base = (p: Palette): Option => ({ backgroundColor: 'transparent', textStyle: { color: p.text, fontFamily: p.font } });
+const base = (p: Palette): Option => ({ backgroundColor: 'transparent', textStyle: { color: p.text, fontFamily: p.font, fontSize: p.fontSize } });
 
 export interface LineSeries {
   name: string;
@@ -79,7 +79,7 @@ export function lineOption(o: { x: string[]; series: LineSeries[]; p: Palette; f
           .filter((r) => r.value !== null && r.value !== undefined)
           .map((r) => `<div style="display:flex;align-items:center;gap:8px;margin-top:2px"><span style="width:12px;height:2px;background:${esc(r.color)};display:inline-block"></span><strong>${esc(num(r.value as number))}</strong><span style="opacity:.75">${esc(r.seriesName)}</span></div>`)
           .join('');
-        return `<div style="opacity:.75;font-size:12px">${esc(title)}</div>${rows}`;
+        return `<div style="opacity:.75;font-size:${p.fontSize}px">${esc(title)}</div>${rows}`;
       },
     }),
     xAxis: { type: 'category', boundaryGap: false, data: x, axisLine: { lineStyle: { color: p.grid } }, axisTick: { show: false }, axisLabel: { color: p.text, hideOverlap: true, formatter: (v: string) => fmtX(v) } },
@@ -138,7 +138,7 @@ export function barsOption(o: { categories: string[]; series: BarSeries[]; p: Pa
         barCategoryGap: '35%',
         itemStyle: { color, borderRadius: radius(i === series.length - 1), borderColor: p.surface, borderWidth: stacked ? 2 : 0 },
         emphasis: { itemStyle: { color, opacity: 0.85 } },
-        label: !stacked && series.length === 1 && categories.length <= 12 ? { show: true, position: horizontal ? 'right' : 'top', color: p.strong, fontSize: 12, formatter: (d: { value: number }) => num(d.value) } : { show: false },
+        label: !stacked && series.length === 1 && categories.length <= 12 ? { show: true, position: horizontal ? 'right' : 'top', color: p.strong, fontSize: p.fontSize, formatter: (d: { value: number }) => num(d.value) } : { show: false },
       };
     }),
   };

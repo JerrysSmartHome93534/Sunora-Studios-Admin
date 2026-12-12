@@ -77,11 +77,12 @@
     <div class="absolute inset-0 animate-pulse rounded-card bg-surface-muted" aria-hidden="true"></div>
   {/if}
   {#if failed}<p class="absolute inset-0 grid place-items-center text-sm text-muted">{m.chart_failed()}</p>{/if}
-  <table class={failed ? 'mt-2 w-full text-left text-sm' : 'sr-only'}>
+  <!-- A table ignores width:1px, so the sr-only clip sits on a wrapper. -->
+  <div class={failed ? 'mt-2' : 'sr-only'}><table class="w-full text-left text-sm">
     <caption>{table.caption}</caption>
     <thead><tr>{#each table.columns as c (c)}<th scope="col">{c}</th>{/each}</tr></thead>
     <tbody>
       {#each table.rows as r, i (i)}<tr>{#each r as cell, j (j)}<td>{cell ?? '—'}</td>{/each}</tr>{/each}
     </tbody>
-  </table>
+  </table></div>
 </figure>

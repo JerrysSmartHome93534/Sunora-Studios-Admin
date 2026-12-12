@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
   import Plus from '@lucide/svelte/icons/plus';
   import Users from '@lucide/svelte/icons/users';
+  import { page } from '$app/state';
   import Empty from '#lib/components/shell/Empty.svelte';
   import LoadError from '#lib/components/shell/LoadError.svelte';
   import PageHead from '#lib/components/shell/PageHead.svelte';
@@ -13,6 +14,7 @@
   import Table from '#lib/components/ui/Table.svelte';
   import Textarea from '#lib/components/ui/Textarea.svelte';
   import { api, ApiError, SessionEndedError } from '#lib/api.ts';
+  import { takeCreateFlag } from '#lib/create-flag.ts';
   import { getLocale, m, t } from '#lib/i18n.ts';
   import { toasts } from '#lib/stores/toast.svelte.ts';
   import { report } from '#lib/structure/errors.ts';
@@ -102,6 +104,9 @@
     cConsent = false;
     createOpen = true;
   }
+  $effect(() => {
+    if (takeCreateFlag(page.url)) untrack(openCreate);
+  });
   async function create(): Promise<void> {
     if (!createOk) return;
     busy = true;

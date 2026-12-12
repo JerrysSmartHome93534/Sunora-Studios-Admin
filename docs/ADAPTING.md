@@ -42,6 +42,16 @@ The schema with every allowed key is `packages/core/src/config.ts`; `config/demo
 - **Version:** bump the site with `npm run version:set -- <x.y.z> --config ../site.config.jsonc` before each deploy
   worth naming. The admin header, sidebar, About panel, site footer and `/health` show it.
 
+## 3a. Help desk, CRM, booking (skeleton modules)
+These ship on with "coming soon" screens and their tables (migrations 0016-0018). To make one real on a site:
+1. Read its design: `standards/HELPDESK.md`, `standards/CRM.md`, `standards/BOOKING.md`. Build it in the template,
+   not the site, so every site gets it.
+2. Help desk needs mail first (`standards/EMAIL.md`): pick the mail host, create the site's mailboxes, set DNS
+   (MX, SPF, DKIM, DMARC), choose the inbound path, and set `email.provider` / `email.from` so replies send.
+3. Store mail host and provider credentials with `wrangler secret put`; local copies in `13_secrets/` (mode 600).
+4. Not using a module on this site: set its flag to `false` in `modules`; its screen and MCP tools disappear (the
+   empty tables stay; tables are never dropped).
+
 ## 4. Done: the site is ready for its Cloudflare setup when
 1. `grep -rn REPLACE_ME ../site.config.jsonc` prints nothing.
 2. `npm test && npm run check && npm run build` pass (includes contrast, versions, dependency licences).

@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
   import CornerUpRight from '@lucide/svelte/icons/corner-up-right';
   import Plus from '@lucide/svelte/icons/plus';
+  import { page } from '$app/state';
   import Empty from '#lib/components/shell/Empty.svelte';
   import LoadError from '#lib/components/shell/LoadError.svelte';
   import PageHead from '#lib/components/shell/PageHead.svelte';
@@ -13,6 +14,7 @@
   import Select from '#lib/components/ui/Select.svelte';
   import Table from '#lib/components/ui/Table.svelte';
   import { api, ApiError, SessionEndedError } from '#lib/api.ts';
+  import { takeCreateFlag } from '#lib/create-flag.ts';
   import { getLocale, m, t } from '#lib/i18n.ts';
   import { toasts } from '#lib/stores/toast.svelte.ts';
   import ConfirmDialog from '#lib/structure/ConfirmDialog.svelte';
@@ -74,6 +76,9 @@
     status = '301';
     addOpen = true;
   }
+  $effect(() => {
+    if (takeCreateFlag(page.url)) untrack(() => openAdd());
+  });
   async function add(): Promise<void> {
     if (!from || !to || fromBad || toBad) return;
     busy = true;
@@ -136,7 +141,7 @@
             {#each redirects as r (r.uuid)}
               <tr data-from={r.from_path} data-active={r.active}>
                 <td class="font-mono text-xs">{r.from_path}</td>
-                <td class="max-w-xs truncate font-mono text-xs">{r.to}</td>
+                <td class="max-w-xs truncate font-mono text-xs" title={r.to}>{r.to}</td>
                 <td class="tabular-nums">{r.http_status}</td>
                 <td><Badge>{r.source === 'manual' ? m.sx_redirect_manual() : m.sx_redirect_auto()}</Badge></td>
                 <td><Badge tone={r.active ? 'ok' : 'neutral'}>{r.active ? m.sx_redirect_active() : m.sx_redirect_inactive()}</Badge></td>

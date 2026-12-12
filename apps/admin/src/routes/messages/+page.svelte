@@ -119,7 +119,7 @@
   <p>{m.au_inbox_help_2()}</p>
 </HelpNote>
 
-<div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3" data-testid="inbox-counts" aria-live="polite">
+<div class="mb-4 grid grid-cols-3 gap-3" data-testid="inbox-counts" aria-live="polite">
   <div class="rounded-card border border-line bg-surface px-4 py-3"><p class="text-xs text-muted">{m.au_count_unhandled()}</p><p class="text-2xl font-bold text-strong tabular-nums" data-testid="count-unhandled">{counts?.unhandled_messages ?? '–'}</p></div>
   <div class="rounded-card border border-line bg-surface px-4 py-3"><p class="text-xs text-muted">{m.au_count_new_7d()}</p><p class="text-2xl font-bold text-strong tabular-nums">{counts?.new_messages_7d.total ?? '–'}</p></div>
   <div class="rounded-card border border-line bg-surface px-4 py-3"><p class="text-xs text-muted">{m.au_count_signups_7d()}</p><p class="text-2xl font-bold text-strong tabular-nums">{counts?.signups_7d.total ?? '–'}</p></div>
@@ -166,13 +166,14 @@
   <div class="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
     <ul class="flex min-w-0 flex-col gap-1" aria-label={t(`au_status_${tab}`)} data-testid="message-list">
       {#each messages as x (x.uuid)}
+        {@const who = x.erased_at_utc ? m.au_erased() : x.name || x.email || m.au_anonymous()}
         <li>
           <button type="button" class="flex w-full min-w-0 flex-col gap-0.5 rounded-card border border-line bg-surface px-3 py-2 text-left hover:bg-surface-muted aria-current:border-ring aria-current:bg-surface-muted" aria-current={selected === x.uuid ? 'true' : undefined} onclick={() => (selected = x.uuid)} data-testid="message-item" data-uuid={x.uuid}>
             <span class="flex items-center justify-between gap-2">
-              <span class="truncate font-medium text-strong">{x.erased_at_utc ? m.au_erased() : x.name || x.email || m.au_anonymous()}</span>
+              <span class="truncate font-medium text-strong" title={who}>{who}</span>
               <span class="shrink-0 text-xs text-muted">{when(x.created_at_utc)}</span>
             </span>
-            <span class="truncate text-sm text-muted">{x.erased_at_utc ? '' : snippet(x.body)}</span>
+            <span class="truncate text-sm text-muted" title={x.erased_at_utc ? undefined : snippet(x.body)}>{x.erased_at_utc ? '' : snippet(x.body)}</span>
             <span class="flex flex-wrap gap-1">{#if x.form}<Badge>{x.form}</Badge>{/if}{#if x.is_test}<Badge tone="warn">{m.au_test()}</Badge>{/if}</span>
           </button>
         </li>

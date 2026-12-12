@@ -167,7 +167,7 @@
   {#if !events.length}
     <p class="mb-3 flex items-center gap-2 rounded-card border border-dashed border-line bg-surface px-4 py-3 text-muted" data-testid="cal-empty"><CalendarDays class="size-5" aria-hidden="true" />{m.sx_cal_empty()}</p>
   {/if}
-  <div class="overflow-x-auto">
+  <div class="relative overflow-x-auto">
     <div class="min-w-[44rem]" role="grid" aria-label={heading} data-testid="cal-grid">
       <div class="grid grid-cols-7 border-b border-line text-xs font-semibold text-muted" role="row">
         {#each weekdays as w (w)}<div class="px-2 py-1" role="columnheader">{w}</div>{/each}
@@ -213,7 +213,7 @@
                   >
                     <div class="flex items-center gap-1"><Badge tone={ev.kind === 'unpublish' ? 'warn' : ev.kind === 'due' ? 'neutral' : 'ok'}>{kindLabel(ev.kind)}</Badge><span class="text-muted">{timeOf(ev.at, tz)}</span></div>
                     <div class="mt-0.5 truncate font-medium text-strong" title={ev.title}>{ev.title}</div>
-                    <div class="mt-0.5 flex gap-2">
+                    <div class="mt-0.5 flex flex-wrap gap-x-2">
                       <button type="button" class="text-accent underline" onclick={() => startPick(ev)} data-testid="reschedule">{m.sx_cal_reschedule()}</button>
                       {#if ev.source === 'content'}<a class="text-accent underline" href={context.href(editorHref(ev.contentKind, ev.uuid, ev.collection))}>{m.sx_cal_open()}</a>{:else}<a class="text-accent underline" href={context.href('/board')}>{m.sx_cal_open()}</a>{/if}
                     </div>
