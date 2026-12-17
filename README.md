@@ -1,5 +1,5 @@
-> ⚠️ PRIVATE — © Jerry Reinitz, All Rights Reserved. Proprietary source; not to be taken or used in any way
-> without written consent. See LICENSE, PRIVACY.md and THIRD_PARTY_NOTICES.md.
+> Licensing: see LICENSE and GRANT.md (rights granted to Daniel Flora by the original author, Jerry Reinitz)
+> and THIRD_PARTY_NOTICES.md.
 
 # blank_admin_module_site_template — the admin.* console template (v1.3.0)
 

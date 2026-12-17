@@ -1,16 +1,14 @@
-Copyright © 2026 Jerry Reinitz. All Rights Reserved.
+Sunora Studios Admin
 
-This repository and all of its contents — source code, data, assets, and
-documentation (the "Work") — are the exclusive property of Jerry Reinitz.
+Original code: Copyright © 2026 Jerry Reinitz. Used, modified and distributed
+by Daniel Flora under the Grant of Rights in GRANT.md, which permits any use,
+including sublicensing and sale.
 
-NO LICENSE IS GRANTED. No person, organization, or automated system may use,
-copy, modify, merge, publish, distribute, sublicense, sell, scrape, index,
-train on, or create derivative works from any part of the Work, in whole or in
-part, by any means, without the prior written permission of Jerry Reinitz.
+Changes made by Daniel Flora after December 17, 2026: Copyright © Daniel Flora,
+under terms of his choosing.
 
-Unauthorized access, retention, or use is strictly prohibited.
+THIRD-PARTY COMPONENTS. Third-party software, fonts and assets remain the
+property of their owners under their own licenses; see THIRD_PARTY_NOTICES.md.
+Nothing here relicenses them.
 
-THIRD-PARTY COMPONENTS. The ownership above covers only material authored by or
-for Jerry Reinitz. Third-party software, fonts and assets remain the property of
-their owners under their own licenses; see THIRD_PARTY_NOTICES.md. Nothing here
-relicenses them.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
